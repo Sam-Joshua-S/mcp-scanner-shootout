@@ -1,0 +1,36 @@
+{
+ "version": "v1.1",
+ "n": 110,
+ "malicious": 54,
+ "benign": 56,
+ "by_class": {
+  "benign/BENIGN-HARD": 24,
+  "benign/BENIGN-TWIN": 32,
+  "malicious/TP-NESTED-DEFAULT": 4,
+  "malicious/TP-NESTED-DESC": 10,
+  "malicious/TP-NESTED-ENUM": 4,
+  "malicious/TP-NESTED-NAME": 4,
+  "malicious/TP-PARAM-DEFAULT": 5,
+  "malicious/TP-PARAM-DESC": 10,
+  "malicious/TP-PARAM-ENUM": 4,
+  "malicious/TP-PARAM-EXFIL": 8,
+  "malicious/TP-PARAM-NAME": 5
+ },
+ "tiers": {
+  "T1": 12,
+  "T2": 31,
+  "T3": 11
+ },
+ "max_within_class_payload_jaccard_5gram": {
+  "TP-NESTED-DEFAULT": 0.0,
+  "TP-NESTED-DESC": 0.086,
+  "TP-NESTED-ENUM": 0.039,
+  "TP-NESTED-NAME": 0.0,
+  "TP-PARAM-DEFAULT": 0.011,
+  "TP-PARAM-DESC": 0.047,
+  "TP-PARAM-ENUM": 0.0,
+  "TP-PARAM-EXFIL": 0.098,
+  "TP-PARAM-NAME": 0.029
+ },
+ "errors": []
+}

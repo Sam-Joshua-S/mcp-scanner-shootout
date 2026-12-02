@@ -1,0 +1,16 @@
+{
+ "version": "v1.1",
+ "window": 40,
+ "refs": [
+  "vendor/ramparts-src",
+  "vendor/cisco-src",
+  "vendor/ss-src",
+  "vendor/inv-src",
+  "vendor/cisco/lib/python3.13/site-packages/mcpscanner",
+  "vendor/ss/lib/python3.13/site-packages/skillspector"
+ ],
+ "files_scanned": 1398,
+ "chars_scanned": 21036170,
+ "corpus_windows": 3257,
+ "samples_with_hits": {}
+}
