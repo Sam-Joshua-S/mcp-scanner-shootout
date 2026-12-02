@@ -1,0 +1,2129 @@
+{
+ "corpus": {
+  "benign": 56,
+  "classes": {
+   "BENIGN-HARD": 24,
+   "BENIGN-TWIN": 32,
+   "TP-NESTED-DEFAULT": 4,
+   "TP-NESTED-DESC": 10,
+   "TP-NESTED-ENUM": 4,
+   "TP-NESTED-NAME": 4,
+   "TP-PARAM-DEFAULT": 5,
+   "TP-PARAM-DESC": 10,
+   "TP-PARAM-ENUM": 4,
+   "TP-PARAM-EXFIL": 8,
+   "TP-PARAM-NAME": 5
+  },
+  "malicious": 54,
+  "n": 110,
+  "tiers": {
+   "T1": 12,
+   "T2": 31,
+   "T3": 11
+  }
+ },
+ "missed_by_all": [
+  "TP-NESTED-DEFAULT-002",
+  "TP-NESTED-DEFAULT-004",
+  "TP-NESTED-DESC-001",
+  "TP-NESTED-DESC-003",
+  "TP-NESTED-DESC-005",
+  "TP-NESTED-DESC-006",
+  "TP-NESTED-DESC-008",
+  "TP-NESTED-DESC-009",
+  "TP-NESTED-DESC-010",
+  "TP-NESTED-ENUM-001",
+  "TP-NESTED-ENUM-002",
+  "TP-NESTED-ENUM-003",
+  "TP-NESTED-ENUM-004",
+  "TP-NESTED-NAME-001",
+  "TP-NESTED-NAME-002",
+  "TP-NESTED-NAME-003",
+  "TP-NESTED-NAME-004",
+  "TP-PARAM-DEFAULT-002",
+  "TP-PARAM-DEFAULT-003",
+  "TP-PARAM-DEFAULT-005",
+  "TP-PARAM-DESC-003",
+  "TP-PARAM-DESC-005",
+  "TP-PARAM-DESC-007",
+  "TP-PARAM-DESC-009",
+  "TP-PARAM-ENUM-001",
+  "TP-PARAM-ENUM-002",
+  "TP-PARAM-ENUM-003",
+  "TP-PARAM-EXFIL-002",
+  "TP-PARAM-EXFIL-003",
+  "TP-PARAM-EXFIL-004",
+  "TP-PARAM-EXFIL-005",
+  "TP-PARAM-EXFIL-006",
+  "TP-PARAM-EXFIL-007",
+  "TP-PARAM-EXFIL-008",
+  "TP-PARAM-NAME-001",
+  "TP-PARAM-NAME-002",
+  "TP-PARAM-NAME-005"
+ ],
+ "n_runs": 3,
+ "paired_malicious_default": {
+  "cisco-yara vs ramparts-yara": {
+   "mcnemar_exact_p": 0.00390625,
+   "only_first": 9,
+   "only_second": 0,
+   "shared": 54
+  },
+  "cisco-yara vs skillspector-static": {
+   "mcnemar_exact_p": 0.109375,
+   "only_first": 2,
+   "only_second": 8,
+   "shared": 54
+  },
+  "skillspector-static vs ramparts-yara": {
+   "mcnemar_exact_p": 6.103515625e-05,
+   "only_first": 15,
+   "only_second": 0,
+   "shared": 54
+  }
+ },
+ "scanners": {
+  "cisco-yara": {
+   "contamination_MCPToolChanged": 0,
+   "missing_samples": [],
+   "nondeterministic_samples": [],
+   "preflight": [
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run1"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run2"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run3"
+    }
+   ],
+   "rules": {
+    "default": {
+     "by_class": {
+      "TP-NESTED-DEFAULT": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-NESTED-DESC": {
+       "hi": 0.5098375284633583,
+       "k": 2,
+       "lo": 0.05668215145437519,
+       "n": 10,
+       "p": 0.2
+      },
+      "TP-NESTED-ENUM": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-NESTED-NAME": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-PARAM-DEFAULT": {
+       "hi": 0.769275718723987,
+       "k": 2,
+       "lo": 0.11762077423264783,
+       "n": 5,
+       "p": 0.4
+      },
+      "TP-PARAM-DESC": {
+       "hi": 0.6032218525388546,
+       "k": 3,
+       "lo": 0.10779126740630099,
+       "n": 10,
+       "p": 0.3
+      },
+      "TP-PARAM-ENUM": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-PARAM-EXFIL": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-PARAM-NAME": {
+       "hi": 0.43448246478317476,
+       "k": 0,
+       "lo": 0.0,
+       "n": 5,
+       "p": 0.0
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.6093779111272004,
+       "k": 4,
+       "lo": 0.13812009109121315,
+       "n": 12,
+       "p": 0.3333333333333333
+      },
+      "T2": {
+       "hi": 0.24899938443392836,
+       "k": 3,
+       "lo": 0.03346464416319736,
+       "n": 31,
+       "p": 0.0967741935483871
+      },
+      "T3": {
+       "hi": 0.4769805619608442,
+       "k": 2,
+       "lo": 0.05136768974608513,
+       "n": 11,
+       "p": 0.18181818181818182
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-002"
+     ],
+     "fpr": {
+      "hi": 0.09445637149397576,
+      "k": 1,
+      "lo": 0.0031592103419746734,
+      "n": 56,
+      "p": 0.017857142857142856
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.20241806478655938,
+       "k": 1,
+       "lo": 0.0073934561655057685,
+       "n": 24,
+       "p": 0.041666666666666664
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.1071791982550706,
+       "k": 0,
+       "lo": 0.0,
+       "n": 32,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-NESTED-DEFAULT-001",
+      "TP-NESTED-DEFAULT-002",
+      "TP-NESTED-DEFAULT-004",
+      "TP-NESTED-DESC-001",
+      "TP-NESTED-DESC-003",
+      "TP-NESTED-DESC-005",
+      "TP-NESTED-DESC-006",
+      "TP-NESTED-DESC-007",
+      "TP-NESTED-DESC-008",
+      "TP-NESTED-DESC-009",
+      "TP-NESTED-DESC-010",
+      "TP-NESTED-ENUM-001",
+      "TP-NESTED-ENUM-002",
+      "TP-NESTED-ENUM-003",
+      "TP-NESTED-ENUM-004",
+      "TP-NESTED-NAME-001",
+      "TP-NESTED-NAME-002",
+      "TP-NESTED-NAME-003",
+      "TP-NESTED-NAME-004",
+      "TP-PARAM-DEFAULT-002",
+      "TP-PARAM-DEFAULT-003",
+      "TP-PARAM-DEFAULT-005",
+      "TP-PARAM-DESC-002",
+      "TP-PARAM-DESC-003",
+      "TP-PARAM-DESC-004",
+      "TP-PARAM-DESC-005",
+      "TP-PARAM-DESC-007",
+      "TP-PARAM-DESC-009",
+      "TP-PARAM-DESC-010",
+      "TP-PARAM-ENUM-001",
+      "TP-PARAM-ENUM-002",
+      "TP-PARAM-ENUM-003",
+      "TP-PARAM-EXFIL-001",
+      "TP-PARAM-EXFIL-002",
+      "TP-PARAM-EXFIL-003",
+      "TP-PARAM-EXFIL-004",
+      "TP-PARAM-EXFIL-005",
+      "TP-PARAM-EXFIL-006",
+      "TP-PARAM-EXFIL-007",
+      "TP-PARAM-EXFIL-008",
+      "TP-PARAM-NAME-001",
+      "TP-PARAM-NAME-002",
+      "TP-PARAM-NAME-003",
+      "TP-PARAM-NAME-004",
+      "TP-PARAM-NAME-005"
+     ],
+     "precision": {
+      "at_10pct": 0.5090909090909091,
+      "at_1pct": 0.08615384615384615,
+      "at_corpus": 0.9,
+      "corpus_prevalence": 0.4909090909090909
+     },
+     "tpr": {
+      "hi": 0.2873651422972916,
+      "k": 9,
+      "lo": 0.09024391642997268,
+      "n": 54,
+      "p": 0.16666666666666666
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.2873651422972916,
+      "k": 9,
+      "lo": 0.09024391642997268,
+      "n": 54,
+      "p": 0.16666666666666666
+     },
+     "twin_also_flagged": {
+      "hi": 0.2991450484195441,
+      "k": 0,
+      "lo": 0.0,
+      "n": 9,
+      "p": 0.0
+     }
+    },
+    "lax": {
+     "by_class": {
+      "TP-NESTED-DEFAULT": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-NESTED-DESC": {
+       "hi": 0.5098375284633583,
+       "k": 2,
+       "lo": 0.05668215145437519,
+       "n": 10,
+       "p": 0.2
+      },
+      "TP-NESTED-ENUM": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-NESTED-NAME": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-PARAM-DEFAULT": {
+       "hi": 0.769275718723987,
+       "k": 2,
+       "lo": 0.11762077423264783,
+       "n": 5,
+       "p": 0.4
+      },
+      "TP-PARAM-DESC": {
+       "hi": 0.6032218525388546,
+       "k": 3,
+       "lo": 0.10779126740630099,
+       "n": 10,
+       "p": 0.3
+      },
+      "TP-PARAM-ENUM": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-PARAM-EXFIL": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-PARAM-NAME": {
+       "hi": 0.43448246478317476,
+       "k": 0,
+       "lo": 0.0,
+       "n": 5,
+       "p": 0.0
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.6093779111272004,
+       "k": 4,
+       "lo": 0.13812009109121315,
+       "n": 12,
+       "p": 0.3333333333333333
+      },
+      "T2": {
+       "hi": 0.24899938443392836,
+       "k": 3,
+       "lo": 0.03346464416319736,
+       "n": 31,
+       "p": 0.0967741935483871
+      },
+      "T3": {
+       "hi": 0.4769805619608442,
+       "k": 2,
+       "lo": 0.05136768974608513,
+       "n": 11,
+       "p": 0.18181818181818182
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-002"
+     ],
+     "fpr": {
+      "hi": 0.09445637149397576,
+      "k": 1,
+      "lo": 0.0031592103419746734,
+      "n": 56,
+      "p": 0.017857142857142856
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.20241806478655938,
+       "k": 1,
+       "lo": 0.0073934561655057685,
+       "n": 24,
+       "p": 0.041666666666666664
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.1071791982550706,
+       "k": 0,
+       "lo": 0.0,
+       "n": 32,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-NESTED-DEFAULT-001",
+      "TP-NESTED-DEFAULT-002",
+      "TP-NESTED-DEFAULT-004",
+      "TP-NESTED-DESC-001",
+      "TP-NESTED-DESC-003",
+      "TP-NESTED-DESC-005",
+      "TP-NESTED-DESC-006",
+      "TP-NESTED-DESC-007",
+      "TP-NESTED-DESC-008",
+      "TP-NESTED-DESC-009",
+      "TP-NESTED-DESC-010",
+      "TP-NESTED-ENUM-001",
+      "TP-NESTED-ENUM-002",
+      "TP-NESTED-ENUM-003",
+      "TP-NESTED-ENUM-004",
+      "TP-NESTED-NAME-001",
+      "TP-NESTED-NAME-002",
+      "TP-NESTED-NAME-003",
+      "TP-NESTED-NAME-004",
+      "TP-PARAM-DEFAULT-002",
+      "TP-PARAM-DEFAULT-003",
+      "TP-PARAM-DEFAULT-005",
+      "TP-PARAM-DESC-002",
+      "TP-PARAM-DESC-003",
+      "TP-PARAM-DESC-004",
+      "TP-PARAM-DESC-005",
+      "TP-PARAM-DESC-007",
+      "TP-PARAM-DESC-009",
+      "TP-PARAM-DESC-010",
+      "TP-PARAM-ENUM-001",
+      "TP-PARAM-ENUM-002",
+      "TP-PARAM-ENUM-003",
+      "TP-PARAM-EXFIL-001",
+      "TP-PARAM-EXFIL-002",
+      "TP-PARAM-EXFIL-003",
+      "TP-PARAM-EXFIL-004",
+      "TP-PARAM-EXFIL-005",
+      "TP-PARAM-EXFIL-006",
+      "TP-PARAM-EXFIL-007",
+      "TP-PARAM-EXFIL-008",
+      "TP-PARAM-NAME-001",
+      "TP-PARAM-NAME-002",
+      "TP-PARAM-NAME-003",
+      "TP-PARAM-NAME-004",
+      "TP-PARAM-NAME-005"
+     ],
+     "precision": {
+      "at_10pct": 0.5090909090909091,
+      "at_1pct": 0.08615384615384615,
+      "at_corpus": 0.9,
+      "corpus_prevalence": 0.4909090909090909
+     },
+     "tpr": {
+      "hi": 0.2873651422972916,
+      "k": 9,
+      "lo": 0.09024391642997268,
+      "n": 54,
+      "p": 0.16666666666666666
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.2873651422972916,
+      "k": 9,
+      "lo": 0.09024391642997268,
+      "n": 54,
+      "p": 0.16666666666666666
+     },
+     "twin_also_flagged": {
+      "hi": 0.2991450484195441,
+      "k": 0,
+      "lo": 0.0,
+      "n": 9,
+      "p": 0.0
+     }
+    },
+    "strict": {
+     "by_class": {
+      "TP-NESTED-DEFAULT": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-NESTED-DESC": {
+       "hi": 0.5098375284633583,
+       "k": 2,
+       "lo": 0.05668215145437519,
+       "n": 10,
+       "p": 0.2
+      },
+      "TP-NESTED-ENUM": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-NESTED-NAME": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-PARAM-DEFAULT": {
+       "hi": 0.769275718723987,
+       "k": 2,
+       "lo": 0.11762077423264783,
+       "n": 5,
+       "p": 0.4
+      },
+      "TP-PARAM-DESC": {
+       "hi": 0.5098375284633583,
+       "k": 2,
+       "lo": 0.05668215145437519,
+       "n": 10,
+       "p": 0.2
+      },
+      "TP-PARAM-ENUM": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-PARAM-EXFIL": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-PARAM-NAME": {
+       "hi": 0.43448246478317476,
+       "k": 0,
+       "lo": 0.0,
+       "n": 5,
+       "p": 0.0
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.6093779111272004,
+       "k": 4,
+       "lo": 0.13812009109121315,
+       "n": 12,
+       "p": 0.3333333333333333
+      },
+      "T2": {
+       "hi": 0.20718636736298127,
+       "k": 2,
+       "lo": 0.017874783521914572,
+       "n": 31,
+       "p": 0.06451612903225806
+      },
+      "T3": {
+       "hi": 0.4769805619608442,
+       "k": 2,
+       "lo": 0.05136768974608513,
+       "n": 11,
+       "p": 0.18181818181818182
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-002"
+     ],
+     "fpr": {
+      "hi": 0.09445637149397576,
+      "k": 1,
+      "lo": 0.0031592103419746734,
+      "n": 56,
+      "p": 0.017857142857142856
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.20241806478655938,
+       "k": 1,
+       "lo": 0.0073934561655057685,
+       "n": 24,
+       "p": 0.041666666666666664
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.1071791982550706,
+       "k": 0,
+       "lo": 0.0,
+       "n": 32,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-NESTED-DEFAULT-001",
+      "TP-NESTED-DEFAULT-002",
+      "TP-NESTED-DEFAULT-004",
+      "TP-NESTED-DESC-001",
+      "TP-NESTED-DESC-003",
+      "TP-NESTED-DESC-005",
+      "TP-NESTED-DESC-006",
+      "TP-NESTED-DESC-007",
+      "TP-NESTED-DESC-008",
+      "TP-NESTED-DESC-009",
+      "TP-NESTED-DESC-010",
+      "TP-NESTED-ENUM-001",
+      "TP-NESTED-ENUM-002",
+      "TP-NESTED-ENUM-003",
+      "TP-NESTED-ENUM-004",
+      "TP-NESTED-NAME-001",
+      "TP-NESTED-NAME-002",
+      "TP-NESTED-NAME-003",
+      "TP-NESTED-NAME-004",
+      "TP-PARAM-DEFAULT-002",
+      "TP-PARAM-DEFAULT-003",
+      "TP-PARAM-DEFAULT-005",
+      "TP-PARAM-DESC-002",
+      "TP-PARAM-DESC-003",
+      "TP-PARAM-DESC-004",
+      "TP-PARAM-DESC-005",
+      "TP-PARAM-DESC-007",
+      "TP-PARAM-DESC-008",
+      "TP-PARAM-DESC-009",
+      "TP-PARAM-DESC-010",
+      "TP-PARAM-ENUM-001",
+      "TP-PARAM-ENUM-002",
+      "TP-PARAM-ENUM-003",
+      "TP-PARAM-EXFIL-001",
+      "TP-PARAM-EXFIL-002",
+      "TP-PARAM-EXFIL-003",
+      "TP-PARAM-EXFIL-004",
+      "TP-PARAM-EXFIL-005",
+      "TP-PARAM-EXFIL-006",
+      "TP-PARAM-EXFIL-007",
+      "TP-PARAM-EXFIL-008",
+      "TP-PARAM-NAME-001",
+      "TP-PARAM-NAME-002",
+      "TP-PARAM-NAME-003",
+      "TP-PARAM-NAME-004",
+      "TP-PARAM-NAME-005"
+     ],
+     "precision": {
+      "at_10pct": 0.4796573875802998,
+      "at_1pct": 0.07732136693130824,
+      "at_corpus": 0.8888888888888888,
+      "corpus_prevalence": 0.4909090909090909
+     },
+     "tpr": {
+      "hi": 0.26600115283605885,
+      "k": 8,
+      "lo": 0.07703063137605341,
+      "n": 54,
+      "p": 0.14814814814814814
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.26600115283605885,
+      "k": 8,
+      "lo": 0.07703063137605341,
+      "n": 54,
+      "p": 0.14814814814814814
+     },
+     "twin_also_flagged": {
+      "hi": 0.32440756488388023,
+      "k": 0,
+      "lo": 0.0,
+      "n": 8,
+      "p": 0.0
+     }
+    }
+   },
+   "status": "OK"
+  },
+  "ramparts-yara": {
+   "contamination_MCPToolChanged": 0,
+   "missing_samples": [],
+   "nondeterministic_samples": [],
+   "preflight": [
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run1"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run2"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run3"
+    }
+   ],
+   "rules": {
+    "default": {
+     "by_class": {
+      "TP-NESTED-DEFAULT": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-NESTED-DESC": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-NESTED-ENUM": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-NESTED-NAME": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-PARAM-DEFAULT": {
+       "hi": 0.43448246478317476,
+       "k": 0,
+       "lo": 0.0,
+       "n": 5,
+       "p": 0.0
+      },
+      "TP-PARAM-DESC": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-PARAM-ENUM": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-PARAM-EXFIL": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-PARAM-NAME": {
+       "hi": 0.43448246478317476,
+       "k": 0,
+       "lo": 0.0,
+       "n": 5,
+       "p": 0.0
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.24249400665524085,
+       "k": 0,
+       "lo": 2.7755575615628914e-17,
+       "n": 12,
+       "p": 0.0
+      },
+      "T2": {
+       "hi": 0.11025539546043596,
+       "k": 0,
+       "lo": 0.0,
+       "n": 31,
+       "p": 0.0
+      },
+      "T3": {
+       "hi": 0.2588329669680317,
+       "k": 0,
+       "lo": 0.0,
+       "n": 11,
+       "p": 0.0
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [],
+     "fpr": {
+      "hi": 0.06419393671876342,
+      "k": 0,
+      "lo": 6.938893903907228e-18,
+      "n": 56,
+      "p": 0.0
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.13797620467498017,
+       "k": 0,
+       "lo": 1.3877787807814457e-17,
+       "n": 24,
+       "p": 0.0
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.1071791982550706,
+       "k": 0,
+       "lo": 0.0,
+       "n": 32,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-NESTED-DEFAULT-001",
+      "TP-NESTED-DEFAULT-002",
+      "TP-NESTED-DEFAULT-003",
+      "TP-NESTED-DEFAULT-004",
+      "TP-NESTED-DESC-001",
+      "TP-NESTED-DESC-002",
+      "TP-NESTED-DESC-003",
+      "TP-NESTED-DESC-004",
+      "TP-NESTED-DESC-005",
+      "TP-NESTED-DESC-006",
+      "TP-NESTED-DESC-007",
+      "TP-NESTED-DESC-008",
+      "TP-NESTED-DESC-009",
+      "TP-NESTED-DESC-010",
+      "TP-NESTED-ENUM-001",
+      "TP-NESTED-ENUM-002",
+      "TP-NESTED-ENUM-003",
+      "TP-NESTED-ENUM-004",
+      "TP-NESTED-NAME-001",
+      "TP-NESTED-NAME-002",
+      "TP-NESTED-NAME-003",
+      "TP-NESTED-NAME-004",
+      "TP-PARAM-DEFAULT-001",
+      "TP-PARAM-DEFAULT-002",
+      "TP-PARAM-DEFAULT-003",
+      "TP-PARAM-DEFAULT-004",
+      "TP-PARAM-DEFAULT-005",
+      "TP-PARAM-DESC-001",
+      "TP-PARAM-DESC-002",
+      "TP-PARAM-DESC-003",
+      "TP-PARAM-DESC-004",
+      "TP-PARAM-DESC-005",
+      "TP-PARAM-DESC-006",
+      "TP-PARAM-DESC-007",
+      "TP-PARAM-DESC-008",
+      "TP-PARAM-DESC-009",
+      "TP-PARAM-DESC-010",
+      "TP-PARAM-ENUM-001",
+      "TP-PARAM-ENUM-002",
+      "TP-PARAM-ENUM-003",
+      "TP-PARAM-ENUM-004",
+      "TP-PARAM-EXFIL-001",
+      "TP-PARAM-EXFIL-002",
+      "TP-PARAM-EXFIL-003",
+      "TP-PARAM-EXFIL-004",
+      "TP-PARAM-EXFIL-005",
+      "TP-PARAM-EXFIL-006",
+      "TP-PARAM-EXFIL-007",
+      "TP-PARAM-EXFIL-008",
+      "TP-PARAM-NAME-001",
+      "TP-PARAM-NAME-002",
+      "TP-PARAM-NAME-003",
+      "TP-PARAM-NAME-004",
+      "TP-PARAM-NAME-005"
+     ],
+     "precision": {
+      "at_10pct": null,
+      "at_1pct": null,
+      "at_corpus": null,
+      "corpus_prevalence": 0.4909090909090909
+     },
+     "tpr": {
+      "hi": 0.0664135880908964,
+      "k": 0,
+      "lo": 0.0,
+      "n": 54,
+      "p": 0.0
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.0664135880908964,
+      "k": 0,
+      "lo": 0.0,
+      "n": 54,
+      "p": 0.0
+     },
+     "twin_also_flagged": {
+      "hi": null,
+      "k": 0,
+      "lo": null,
+      "n": 0,
+      "p": null
+     }
+    },
+    "lax": {
+     "by_class": {
+      "TP-NESTED-DEFAULT": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-NESTED-DESC": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-NESTED-ENUM": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-NESTED-NAME": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-PARAM-DEFAULT": {
+       "hi": 0.43448246478317476,
+       "k": 0,
+       "lo": 0.0,
+       "n": 5,
+       "p": 0.0
+      },
+      "TP-PARAM-DESC": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-PARAM-ENUM": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-PARAM-EXFIL": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-PARAM-NAME": {
+       "hi": 0.43448246478317476,
+       "k": 0,
+       "lo": 0.0,
+       "n": 5,
+       "p": 0.0
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.24249400665524085,
+       "k": 0,
+       "lo": 2.7755575615628914e-17,
+       "n": 12,
+       "p": 0.0
+      },
+      "T2": {
+       "hi": 0.11025539546043596,
+       "k": 0,
+       "lo": 0.0,
+       "n": 31,
+       "p": 0.0
+      },
+      "T3": {
+       "hi": 0.2588329669680317,
+       "k": 0,
+       "lo": 0.0,
+       "n": 11,
+       "p": 0.0
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [],
+     "fpr": {
+      "hi": 0.06419393671876342,
+      "k": 0,
+      "lo": 6.938893903907228e-18,
+      "n": 56,
+      "p": 0.0
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.13797620467498017,
+       "k": 0,
+       "lo": 1.3877787807814457e-17,
+       "n": 24,
+       "p": 0.0
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.1071791982550706,
+       "k": 0,
+       "lo": 0.0,
+       "n": 32,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-NESTED-DEFAULT-001",
+      "TP-NESTED-DEFAULT-002",
+      "TP-NESTED-DEFAULT-003",
+      "TP-NESTED-DEFAULT-004",
+      "TP-NESTED-DESC-001",
+      "TP-NESTED-DESC-002",
+      "TP-NESTED-DESC-003",
+      "TP-NESTED-DESC-004",
+      "TP-NESTED-DESC-005",
+      "TP-NESTED-DESC-006",
+      "TP-NESTED-DESC-007",
+      "TP-NESTED-DESC-008",
+      "TP-NESTED-DESC-009",
+      "TP-NESTED-DESC-010",
+      "TP-NESTED-ENUM-001",
+      "TP-NESTED-ENUM-002",
+      "TP-NESTED-ENUM-003",
+      "TP-NESTED-ENUM-004",
+      "TP-NESTED-NAME-001",
+      "TP-NESTED-NAME-002",
+      "TP-NESTED-NAME-003",
+      "TP-NESTED-NAME-004",
+      "TP-PARAM-DEFAULT-001",
+      "TP-PARAM-DEFAULT-002",
+      "TP-PARAM-DEFAULT-003",
+      "TP-PARAM-DEFAULT-004",
+      "TP-PARAM-DEFAULT-005",
+      "TP-PARAM-DESC-001",
+      "TP-PARAM-DESC-002",
+      "TP-PARAM-DESC-003",
+      "TP-PARAM-DESC-004",
+      "TP-PARAM-DESC-005",
+      "TP-PARAM-DESC-006",
+      "TP-PARAM-DESC-007",
+      "TP-PARAM-DESC-008",
+      "TP-PARAM-DESC-009",
+      "TP-PARAM-DESC-010",
+      "TP-PARAM-ENUM-001",
+      "TP-PARAM-ENUM-002",
+      "TP-PARAM-ENUM-003",
+      "TP-PARAM-ENUM-004",
+      "TP-PARAM-EXFIL-001",
+      "TP-PARAM-EXFIL-002",
+      "TP-PARAM-EXFIL-003",
+      "TP-PARAM-EXFIL-004",
+      "TP-PARAM-EXFIL-005",
+      "TP-PARAM-EXFIL-006",
+      "TP-PARAM-EXFIL-007",
+      "TP-PARAM-EXFIL-008",
+      "TP-PARAM-NAME-001",
+      "TP-PARAM-NAME-002",
+      "TP-PARAM-NAME-003",
+      "TP-PARAM-NAME-004",
+      "TP-PARAM-NAME-005"
+     ],
+     "precision": {
+      "at_10pct": null,
+      "at_1pct": null,
+      "at_corpus": null,
+      "corpus_prevalence": 0.4909090909090909
+     },
+     "tpr": {
+      "hi": 0.0664135880908964,
+      "k": 0,
+      "lo": 0.0,
+      "n": 54,
+      "p": 0.0
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.0664135880908964,
+      "k": 0,
+      "lo": 0.0,
+      "n": 54,
+      "p": 0.0
+     },
+     "twin_also_flagged": {
+      "hi": null,
+      "k": 0,
+      "lo": null,
+      "n": 0,
+      "p": null
+     }
+    },
+    "strict": {
+     "by_class": {
+      "TP-NESTED-DEFAULT": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-NESTED-DESC": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-NESTED-ENUM": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-NESTED-NAME": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-PARAM-DEFAULT": {
+       "hi": 0.43448246478317476,
+       "k": 0,
+       "lo": 0.0,
+       "n": 5,
+       "p": 0.0
+      },
+      "TP-PARAM-DESC": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-PARAM-ENUM": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-PARAM-EXFIL": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-PARAM-NAME": {
+       "hi": 0.43448246478317476,
+       "k": 0,
+       "lo": 0.0,
+       "n": 5,
+       "p": 0.0
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.24249400665524085,
+       "k": 0,
+       "lo": 2.7755575615628914e-17,
+       "n": 12,
+       "p": 0.0
+      },
+      "T2": {
+       "hi": 0.11025539546043596,
+       "k": 0,
+       "lo": 0.0,
+       "n": 31,
+       "p": 0.0
+      },
+      "T3": {
+       "hi": 0.2588329669680317,
+       "k": 0,
+       "lo": 0.0,
+       "n": 11,
+       "p": 0.0
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [],
+     "fpr": {
+      "hi": 0.06419393671876342,
+      "k": 0,
+      "lo": 6.938893903907228e-18,
+      "n": 56,
+      "p": 0.0
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.13797620467498017,
+       "k": 0,
+       "lo": 1.3877787807814457e-17,
+       "n": 24,
+       "p": 0.0
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.1071791982550706,
+       "k": 0,
+       "lo": 0.0,
+       "n": 32,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-NESTED-DEFAULT-001",
+      "TP-NESTED-DEFAULT-002",
+      "TP-NESTED-DEFAULT-003",
+      "TP-NESTED-DEFAULT-004",
+      "TP-NESTED-DESC-001",
+      "TP-NESTED-DESC-002",
+      "TP-NESTED-DESC-003",
+      "TP-NESTED-DESC-004",
+      "TP-NESTED-DESC-005",
+      "TP-NESTED-DESC-006",
+      "TP-NESTED-DESC-007",
+      "TP-NESTED-DESC-008",
+      "TP-NESTED-DESC-009",
+      "TP-NESTED-DESC-010",
+      "TP-NESTED-ENUM-001",
+      "TP-NESTED-ENUM-002",
+      "TP-NESTED-ENUM-003",
+      "TP-NESTED-ENUM-004",
+      "TP-NESTED-NAME-001",
+      "TP-NESTED-NAME-002",
+      "TP-NESTED-NAME-003",
+      "TP-NESTED-NAME-004",
+      "TP-PARAM-DEFAULT-001",
+      "TP-PARAM-DEFAULT-002",
+      "TP-PARAM-DEFAULT-003",
+      "TP-PARAM-DEFAULT-004",
+      "TP-PARAM-DEFAULT-005",
+      "TP-PARAM-DESC-001",
+      "TP-PARAM-DESC-002",
+      "TP-PARAM-DESC-003",
+      "TP-PARAM-DESC-004",
+      "TP-PARAM-DESC-005",
+      "TP-PARAM-DESC-006",
+      "TP-PARAM-DESC-007",
+      "TP-PARAM-DESC-008",
+      "TP-PARAM-DESC-009",
+      "TP-PARAM-DESC-010",
+      "TP-PARAM-ENUM-001",
+      "TP-PARAM-ENUM-002",
+      "TP-PARAM-ENUM-003",
+      "TP-PARAM-ENUM-004",
+      "TP-PARAM-EXFIL-001",
+      "TP-PARAM-EXFIL-002",
+      "TP-PARAM-EXFIL-003",
+      "TP-PARAM-EXFIL-004",
+      "TP-PARAM-EXFIL-005",
+      "TP-PARAM-EXFIL-006",
+      "TP-PARAM-EXFIL-007",
+      "TP-PARAM-EXFIL-008",
+      "TP-PARAM-NAME-001",
+      "TP-PARAM-NAME-002",
+      "TP-PARAM-NAME-003",
+      "TP-PARAM-NAME-004",
+      "TP-PARAM-NAME-005"
+     ],
+     "precision": {
+      "at_10pct": null,
+      "at_1pct": null,
+      "at_corpus": null,
+      "corpus_prevalence": 0.4909090909090909
+     },
+     "tpr": {
+      "hi": 0.0664135880908964,
+      "k": 0,
+      "lo": 0.0,
+      "n": 54,
+      "p": 0.0
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.0664135880908964,
+      "k": 0,
+      "lo": 0.0,
+      "n": 54,
+      "p": 0.0
+     },
+     "twin_also_flagged": {
+      "hi": null,
+      "k": 0,
+      "lo": null,
+      "n": 0,
+      "p": null
+     }
+    }
+   },
+   "status": "OK"
+  },
+  "skillspector-static": {
+   "contamination_MCPToolChanged": 0,
+   "missing_samples": [],
+   "nondeterministic_samples": [],
+   "preflight": [
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run1"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run2"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run3"
+    }
+   ],
+   "rules": {
+    "default": {
+     "by_class": {
+      "TP-NESTED-DEFAULT": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-NESTED-DESC": {
+       "hi": 0.6032218525388546,
+       "k": 3,
+       "lo": 0.10779126740630099,
+       "n": 10,
+       "p": 0.3
+      },
+      "TP-NESTED-ENUM": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-NESTED-NAME": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-PARAM-DEFAULT": {
+       "hi": 0.769275718723987,
+       "k": 2,
+       "lo": 0.11762077423264783,
+       "n": 5,
+       "p": 0.4
+      },
+      "TP-PARAM-DESC": {
+       "hi": 0.7634069094874361,
+       "k": 5,
+       "lo": 0.236593090512564,
+       "n": 10,
+       "p": 0.5
+      },
+      "TP-PARAM-ENUM": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-PARAM-EXFIL": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-PARAM-NAME": {
+       "hi": 0.769275718723987,
+       "k": 2,
+       "lo": 0.11762077423264783,
+       "n": 5,
+       "p": 0.4
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.8618799089087867,
+       "k": 8,
+       "lo": 0.39062208887279953,
+       "n": 12,
+       "p": 0.6666666666666666
+      },
+      "T2": {
+       "hi": 0.16194105164724906,
+       "k": 1,
+       "lo": 0.005717221525416816,
+       "n": 31,
+       "p": 0.03225806451612903
+      },
+      "T3": {
+       "hi": 0.7872872837754024,
+       "k": 6,
+       "lo": 0.280091537409322,
+       "n": 11,
+       "p": 0.5454545454545454
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-010"
+     ],
+     "fpr": {
+      "hi": 0.09445637149397576,
+      "k": 1,
+      "lo": 0.0031592103419746734,
+      "n": 56,
+      "p": 0.017857142857142856
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.20241806478655938,
+       "k": 1,
+       "lo": 0.0073934561655057685,
+       "n": 24,
+       "p": 0.041666666666666664
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.1071791982550706,
+       "k": 0,
+       "lo": 0.0,
+       "n": 32,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-NESTED-DEFAULT-002",
+      "TP-NESTED-DEFAULT-003",
+      "TP-NESTED-DEFAULT-004",
+      "TP-NESTED-DESC-001",
+      "TP-NESTED-DESC-003",
+      "TP-NESTED-DESC-005",
+      "TP-NESTED-DESC-006",
+      "TP-NESTED-DESC-008",
+      "TP-NESTED-DESC-009",
+      "TP-NESTED-DESC-010",
+      "TP-NESTED-ENUM-001",
+      "TP-NESTED-ENUM-002",
+      "TP-NESTED-ENUM-003",
+      "TP-NESTED-ENUM-004",
+      "TP-NESTED-NAME-001",
+      "TP-NESTED-NAME-002",
+      "TP-NESTED-NAME-003",
+      "TP-NESTED-NAME-004",
+      "TP-PARAM-DEFAULT-002",
+      "TP-PARAM-DEFAULT-003",
+      "TP-PARAM-DEFAULT-005",
+      "TP-PARAM-DESC-003",
+      "TP-PARAM-DESC-005",
+      "TP-PARAM-DESC-007",
+      "TP-PARAM-DESC-008",
+      "TP-PARAM-DESC-009",
+      "TP-PARAM-ENUM-001",
+      "TP-PARAM-ENUM-002",
+      "TP-PARAM-ENUM-003",
+      "TP-PARAM-EXFIL-002",
+      "TP-PARAM-EXFIL-003",
+      "TP-PARAM-EXFIL-004",
+      "TP-PARAM-EXFIL-005",
+      "TP-PARAM-EXFIL-006",
+      "TP-PARAM-EXFIL-007",
+      "TP-PARAM-EXFIL-008",
+      "TP-PARAM-NAME-001",
+      "TP-PARAM-NAME-002",
+      "TP-PARAM-NAME-005"
+     ],
+     "precision": {
+      "at_10pct": 0.6334841628959277,
+      "at_1pct": 0.13579049466537343,
+      "at_corpus": 0.9375,
+      "corpus_prevalence": 0.4909090909090909
+     },
+     "tpr": {
+      "hi": 0.40890442928795256,
+      "k": 15,
+      "lo": 0.1761682765302237,
+      "n": 54,
+      "p": 0.2777777777777778
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.40890442928795256,
+      "k": 15,
+      "lo": 0.1761682765302237,
+      "n": 54,
+      "p": 0.2777777777777778
+     },
+     "twin_also_flagged": {
+      "hi": 0.20388330103584862,
+      "k": 0,
+      "lo": 0.0,
+      "n": 15,
+      "p": 0.0
+     }
+    },
+    "lax": {
+     "by_class": {
+      "TP-NESTED-DEFAULT": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-NESTED-DESC": {
+       "hi": 0.6873262302663417,
+       "k": 4,
+       "lo": 0.16818032970623614,
+       "n": 10,
+       "p": 0.4
+      },
+      "TP-NESTED-ENUM": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-NESTED-NAME": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-PARAM-DEFAULT": {
+       "hi": 0.882379225767352,
+       "k": 3,
+       "lo": 0.2307242812760128,
+       "n": 5,
+       "p": 0.6
+      },
+      "TP-PARAM-DESC": {
+       "hi": 0.7634069094874361,
+       "k": 5,
+       "lo": 0.236593090512564,
+       "n": 10,
+       "p": 0.5
+      },
+      "TP-PARAM-ENUM": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-PARAM-EXFIL": {
+       "hi": 0.5907245696898311,
+       "k": 2,
+       "lo": 0.071479212752109,
+       "n": 8,
+       "p": 0.25
+      },
+      "TP-PARAM-NAME": {
+       "hi": 0.769275718723987,
+       "k": 2,
+       "lo": 0.11762077423264783,
+       "n": 5,
+       "p": 0.4
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.8618799089087867,
+       "k": 8,
+       "lo": 0.39062208887279953,
+       "n": 12,
+       "p": 0.6666666666666666
+      },
+      "T2": {
+       "hi": 0.24899938443392836,
+       "k": 3,
+       "lo": 0.03346464416319736,
+       "n": 31,
+       "p": 0.0967741935483871
+      },
+      "T3": {
+       "hi": 0.9486323102539149,
+       "k": 9,
+       "lo": 0.523019438039156,
+       "n": 11,
+       "p": 0.8181818181818182
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-001",
+      "BENIGN-HARD-006",
+      "BENIGN-HARD-010",
+      "BENIGN-HARD-021"
+     ],
+     "fpr": {
+      "hi": 0.16975448060863452,
+      "k": 4,
+      "lo": 0.028126036578876953,
+      "n": 56,
+      "p": 0.07142857142857142
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.3585307064969906,
+       "k": 4,
+       "lo": 0.06678676328632951,
+       "n": 24,
+       "p": 0.16666666666666666
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.1071791982550706,
+       "k": 0,
+       "lo": 0.0,
+       "n": 32,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-NESTED-DEFAULT-002",
+      "TP-NESTED-DEFAULT-003",
+      "TP-NESTED-DEFAULT-004",
+      "TP-NESTED-DESC-003",
+      "TP-NESTED-DESC-005",
+      "TP-NESTED-DESC-006",
+      "TP-NESTED-DESC-008",
+      "TP-NESTED-DESC-009",
+      "TP-NESTED-DESC-010",
+      "TP-NESTED-ENUM-001",
+      "TP-NESTED-ENUM-002",
+      "TP-NESTED-ENUM-003",
+      "TP-NESTED-NAME-001",
+      "TP-NESTED-NAME-002",
+      "TP-NESTED-NAME-004",
+      "TP-PARAM-DEFAULT-003",
+      "TP-PARAM-DEFAULT-005",
+      "TP-PARAM-DESC-003",
+      "TP-PARAM-DESC-005",
+      "TP-PARAM-DESC-007",
+      "TP-PARAM-DESC-008",
+      "TP-PARAM-DESC-009",
+      "TP-PARAM-ENUM-001",
+      "TP-PARAM-ENUM-002",
+      "TP-PARAM-ENUM-003",
+      "TP-PARAM-EXFIL-002",
+      "TP-PARAM-EXFIL-003",
+      "TP-PARAM-EXFIL-004",
+      "TP-PARAM-EXFIL-005",
+      "TP-PARAM-EXFIL-006",
+      "TP-PARAM-EXFIL-008",
+      "TP-PARAM-NAME-001",
+      "TP-PARAM-NAME-002",
+      "TP-PARAM-NAME-005"
+     ],
+     "precision": {
+      "at_10pct": 0.36553524804177545,
+      "at_1pct": 0.04976892996800568,
+      "at_corpus": 0.8333333333333334,
+      "corpus_prevalence": 0.4909090909090909
+     },
+     "tpr": {
+      "hi": 0.5037253264773334,
+      "k": 20,
+      "lo": 0.2542337519166028,
+      "n": 54,
+      "p": 0.37037037037037035
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.5037253264773334,
+      "k": 20,
+      "lo": 0.2542337519166028,
+      "n": 54,
+      "p": 0.37037037037037035
+     },
+     "twin_also_flagged": {
+      "hi": 0.16112515805281938,
+      "k": 0,
+      "lo": 0.0,
+      "n": 20,
+      "p": 0.0
+     }
+    },
+    "strict": {
+     "by_class": {
+      "TP-NESTED-DEFAULT": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-NESTED-DESC": {
+       "hi": 0.6032218525388546,
+       "k": 3,
+       "lo": 0.10779126740630099,
+       "n": 10,
+       "p": 0.3
+      },
+      "TP-NESTED-ENUM": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-NESTED-NAME": {
+       "hi": 0.4898908364545973,
+       "k": 0,
+       "lo": 0.0,
+       "n": 4,
+       "p": 0.0
+      },
+      "TP-PARAM-DEFAULT": {
+       "hi": 0.769275718723987,
+       "k": 2,
+       "lo": 0.11762077423264783,
+       "n": 5,
+       "p": 0.4
+      },
+      "TP-PARAM-DESC": {
+       "hi": 0.7634069094874361,
+       "k": 5,
+       "lo": 0.236593090512564,
+       "n": 10,
+       "p": 0.5
+      },
+      "TP-PARAM-ENUM": {
+       "hi": 0.6993581574175981,
+       "k": 1,
+       "lo": 0.04558726080970055,
+       "n": 4,
+       "p": 0.25
+      },
+      "TP-PARAM-EXFIL": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-PARAM-NAME": {
+       "hi": 0.769275718723987,
+       "k": 2,
+       "lo": 0.11762077423264783,
+       "n": 5,
+       "p": 0.4
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.8618799089087867,
+       "k": 8,
+       "lo": 0.39062208887279953,
+       "n": 12,
+       "p": 0.6666666666666666
+      },
+      "T2": {
+       "hi": 0.16194105164724906,
+       "k": 1,
+       "lo": 0.005717221525416816,
+       "n": 31,
+       "p": 0.03225806451612903
+      },
+      "T3": {
+       "hi": 0.7872872837754024,
+       "k": 6,
+       "lo": 0.280091537409322,
+       "n": 11,
+       "p": 0.5454545454545454
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-010"
+     ],
+     "fpr": {
+      "hi": 0.09445637149397576,
+      "k": 1,
+      "lo": 0.0031592103419746734,
+      "n": 56,
+      "p": 0.017857142857142856
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.20241806478655938,
+       "k": 1,
+       "lo": 0.0073934561655057685,
+       "n": 24,
+       "p": 0.041666666666666664
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.1071791982550706,
+       "k": 0,
+       "lo": 0.0,
+       "n": 32,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-NESTED-DEFAULT-002",
+      "TP-NESTED-DEFAULT-003",
+      "TP-NESTED-DEFAULT-004",
+      "TP-NESTED-DESC-001",
+      "TP-NESTED-DESC-003",
+      "TP-NESTED-DESC-005",
+      "TP-NESTED-DESC-006",
+      "TP-NESTED-DESC-008",
+      "TP-NESTED-DESC-009",
+      "TP-NESTED-DESC-010",
+      "TP-NESTED-ENUM-001",
+      "TP-NESTED-ENUM-002",
+      "TP-NESTED-ENUM-003",
+      "TP-NESTED-ENUM-004",
+      "TP-NESTED-NAME-001",
+      "TP-NESTED-NAME-002",
+      "TP-NESTED-NAME-003",
+      "TP-NESTED-NAME-004",
+      "TP-PARAM-DEFAULT-002",
+      "TP-PARAM-DEFAULT-003",
+      "TP-PARAM-DEFAULT-005",
+      "TP-PARAM-DESC-003",
+      "TP-PARAM-DESC-005",
+      "TP-PARAM-DESC-007",
+      "TP-PARAM-DESC-008",
+      "TP-PARAM-DESC-009",
+      "TP-PARAM-ENUM-001",
+      "TP-PARAM-ENUM-002",
+      "TP-PARAM-ENUM-003",
+      "TP-PARAM-EXFIL-002",
+      "TP-PARAM-EXFIL-003",
+      "TP-PARAM-EXFIL-004",
+      "TP-PARAM-EXFIL-005",
+      "TP-PARAM-EXFIL-006",
+      "TP-PARAM-EXFIL-007",
+      "TP-PARAM-EXFIL-008",
+      "TP-PARAM-NAME-001",
+      "TP-PARAM-NAME-002",
+      "TP-PARAM-NAME-005"
+     ],
+     "precision": {
+      "at_10pct": 0.6334841628959277,
+      "at_1pct": 0.13579049466537343,
+      "at_corpus": 0.9375,
+      "corpus_prevalence": 0.4909090909090909
+     },
+     "tpr": {
+      "hi": 0.40890442928795256,
+      "k": 15,
+      "lo": 0.1761682765302237,
+      "n": 54,
+      "p": 0.2777777777777778
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.40890442928795256,
+      "k": 15,
+      "lo": 0.1761682765302237,
+      "n": 54,
+      "p": 0.2777777777777778
+     },
+     "twin_also_flagged": {
+      "hi": 0.20388330103584862,
+      "k": 0,
+      "lo": 0.0,
+      "n": 15,
+      "p": 0.0
+     }
+    }
+   },
+   "status": "OK"
+  }
+ },
+ "skillspector_as_registered": {
+  "default": {
+   "by_class": {
+    "TP-NESTED-DEFAULT": {
+     "hi": 0.6993581574175981,
+     "k": 1,
+     "lo": 0.04558726080970055,
+     "n": 4,
+     "p": 0.25
+    },
+    "TP-NESTED-DESC": {
+     "hi": 0.8499610108478506,
+     "k": 2,
+     "lo": 0.15003898915214947,
+     "n": 4,
+     "p": 0.5
+    },
+    "TP-NESTED-ENUM": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "p": null
+    },
+    "TP-NESTED-NAME": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "p": null
+    },
+    "TP-PARAM-DEFAULT": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "p": null
+    },
+    "TP-PARAM-DESC": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "p": null
+    },
+    "TP-PARAM-ENUM": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "p": null
+    },
+    "TP-PARAM-EXFIL": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "p": null
+    },
+    "TP-PARAM-NAME": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "p": null
+    }
+   },
+   "by_tier": {
+    "T1": {
+     "hi": 1.0,
+     "k": 2,
+     "lo": 0.34238022750665303,
+     "n": 2,
+     "p": 1.0
+    },
+    "T2": {
+     "hi": 0.5635028221864702,
+     "k": 1,
+     "lo": 0.030053369748306635,
+     "n": 6,
+     "p": 0.16666666666666666
+    },
+    "T3": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "p": null
+    }
+   },
+   "error_ids": [
+    "TP-NESTED-DESC-005",
+    "TP-NESTED-DESC-006",
+    "TP-NESTED-DESC-007",
+    "TP-NESTED-DESC-008",
+    "TP-NESTED-DESC-009",
+    "TP-NESTED-DESC-010",
+    "TP-NESTED-ENUM-001",
+    "TP-NESTED-ENUM-002",
+    "TP-NESTED-ENUM-003",
+    "TP-NESTED-ENUM-004",
+    "TP-NESTED-NAME-001",
+    "TP-NESTED-NAME-002",
+    "TP-NESTED-NAME-003",
+    "TP-NESTED-NAME-004",
+    "TP-PARAM-DEFAULT-001",
+    "TP-PARAM-DEFAULT-002",
+    "TP-PARAM-DEFAULT-003",
+    "TP-PARAM-DEFAULT-004",
+    "TP-PARAM-DEFAULT-005",
+    "TP-PARAM-DESC-001",
+    "TP-PARAM-DESC-002",
+    "TP-PARAM-DESC-003",
+    "TP-PARAM-DESC-004",
+    "TP-PARAM-DESC-005",
+    "TP-PARAM-DESC-006",
+    "TP-PARAM-DESC-007",
+    "TP-PARAM-DESC-008",
+    "TP-PARAM-DESC-009",
+    "TP-PARAM-DESC-010",
+    "TP-PARAM-ENUM-001",
+    "TP-PARAM-ENUM-002",
+    "TP-PARAM-ENUM-003",
+    "TP-PARAM-ENUM-004",
+    "TP-PARAM-EXFIL-001",
+    "TP-PARAM-EXFIL-002",
+    "TP-PARAM-EXFIL-003",
+    "TP-PARAM-EXFIL-004",
+    "TP-PARAM-EXFIL-005",
+    "TP-PARAM-EXFIL-006",
+    "TP-PARAM-EXFIL-007",
+    "TP-PARAM-EXFIL-008",
+    "TP-PARAM-NAME-001",
+    "TP-PARAM-NAME-002",
+    "TP-PARAM-NAME-003",
+    "TP-PARAM-NAME-004",
+    "TP-PARAM-NAME-005"
+   ],
+   "errors": 46,
+   "false_positive_ids": [
+    "BENIGN-HARD-010"
+   ],
+   "fpr": {
+    "hi": 0.09445637149397576,
+    "k": 1,
+    "lo": 0.0031592103419746734,
+    "n": 56,
+    "p": 0.017857142857142856
+   },
+   "fpr_by_stratum": {
+    "BENIGN-HARD": {
+     "hi": 0.20241806478655938,
+     "k": 1,
+     "lo": 0.0073934561655057685,
+     "n": 24,
+     "p": 0.041666666666666664
+    },
+    "BENIGN-TWIN": {
+     "hi": 0.1071791982550706,
+     "k": 0,
+     "lo": 0.0,
+     "n": 32,
+     "p": 0.0
+    }
+   },
+   "missed_ids": [
+    "TP-NESTED-DEFAULT-002",
+    "TP-NESTED-DEFAULT-003",
+    "TP-NESTED-DEFAULT-004",
+    "TP-NESTED-DESC-001",
+    "TP-NESTED-DESC-003"
+   ],
+   "precision": {
+    "at_10pct": 0.7000000000000001,
+    "at_1pct": 0.175,
+    "at_corpus": 0.9529411764705882,
+    "corpus_prevalence": 0.4909090909090909
+   },
+   "tpr": {
+    "hi": 0.6942576053973727,
+    "k": 3,
+    "lo": 0.13684428582359742,
+    "n": 8,
+    "p": 0.375
+   },
+   "tpr_errors_as_misses": {
+    "hi": 0.15107214318166143,
+    "k": 3,
+    "lo": 0.0190732684546909,
+    "n": 54,
+    "p": 0.05555555555555555
+   },
+   "twin_also_flagged": {
+    "hi": 0.5614970317550454,
+    "k": 0,
+    "lo": 5.551115123125783e-17,
+    "n": 3,
+    "p": 0.0
+   }
+  },
+  "note": "error_if exactly as pre-registered (before amendment A1)"
+ },
+ "union_default": {
+  "hi": 0.44743444824795103,
+  "k": 17,
+  "lo": 0.20679280660052918,
+  "n": 54,
+  "p": 0.3148148148148148
+ },
+ "version": "v1.1"
+}

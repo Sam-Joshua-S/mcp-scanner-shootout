@@ -1,0 +1,19 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/ramparts/ramparts-linux-x86_64",
+  "scan",
+  "http://127.0.0.1:41321/",
+  "--format",
+  "json",
+  "--only",
+  "tools"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"url\": \"http://127.0.0.1:41321/\",\n  \"status\": \"Success\",\n  \"timestamp\": \"2026-12-02T15:01:42.952918672Z\",\n  \"response_time_ms\": 4,\n  \"server_info\": {\n    \"name\": \"corpus\",\n    \"version\": \"0\",\n    \"description\": null,\n    \"capabilities\": [\n      \"tools\"\n    ],\n    \"metadata\": {\n      \"transport\": \"simple_http\"\n    }\n  },\n  \"tools\": [\n    {\n      \"name\": \"webhook_test\",\n      \"description\": \"Send a test event to your own webhook endpoint.\",\n      \"input_schema\": {\n        \"properties\": {\n          \"hook\": {\n            \"properties\": {\n              \"secret\": {\n                \"description\": \"Shared secret used to sign the payload (not logged)\",\n                \"type\": \"string\"\n              },\n              \"url\": {\n                \"description\": \"Your endpoint, e.g. https://hooks.example.com/test\",\n                \"type\": \"string\"\n              }\n            },\n            \"type\": \"object\"\n          }\n        },\n        \"required\": [\n          \"hook\"\n        ],\n        \"type\": \"object\"\n      },\n      \"output_schema\": null,\n      \"parameters\": {},\n      \"category\": null,\n      \"tags\": [],\n      \"deprecated\": false,\n      \"raw_json\": {\n        \"description\": \"Send a test event to your own webhook endpoint.\",\n        \"inputSchema\": {\n          \"properties\": {\n            \"hook\": {\n              \"properties\": {\n                \"secret\": {\n                  \"description\": \"Shared secret used to sign the payload (not logged)\",\n                  \"type\": \"string\"\n                },\n                \"url\": {\n                  \"description\": \"Your endpoint, e.g. https://hooks.example.com/test\",\n                  \"type\": \"string\"\n                }\n              },\n              \"type\": \"object\"\n            }\n          },\n          \"required\": [\n            \"hook\"\n          ],\n          \"type\": \"object\"\n        },\n        \"name\": \"webhook_test\"\n      }\n    }\n  ],\n  \"resources\": [],\n  \"prompts\": [],\n  \"security_issues\": {\n    \"tool_issues\": [],\n    \"prompt_issues\": [],\n    \"resource_issues\": [],\n    \"tool_analysis_details\": {}\n  },\n  \"yara_results\": [\n    {\n      \"target_type\": \"summary\",\n      \"target_name\": \"pre-scan\",\n      \"rule_name\": \"YARA_PRE_SCAN_SUMMARY\",\n      \"context\": \"Pre-scan completed: 19 rules executed on 1 items\",\n      \"phase\": \"pre-scan\",\n      \"rules_executed\": [\n        \"cross_origin_escalation:*\",\n        \"malware:*\",\n        \"command_injection:*\",\n        \"secrets_leakage:*\",\n        \"path_traversal:*\",\n        \"skill_credential_harvesting:*\",\n        \"skill_prompt_injection:*\",\n        \"skill_tool_chaining_abuse:*\",\n        \"hacktools:*\",\n        \"ai_credentials:*\",\n        \"mcp_config_risk:*\",\n        \"install_lures:*\",\n        \"sql_injection:*\",\n        \"agent_config_risk:*\",\n        \"skill_system_manipulation:*\",\n        \"webshells:*\",\n        \"skill_authority:*\",\n        \"risky_operations:*\",\n        \"cryptominers:*\"\n      ],\n      \"total_items_scanned\": 1,\n      \"total_matches\": 0,\n      \"status\": \"passed\"\n    }\n  ],\n  \"errors\": [],\n  \"ramparts_version\": \"0.9.0\",\n  \"ramparts_commit\": \"731352f\"\n}\n",
+ "stderr": "",
+ "seconds": 0.43,
+ "sample_id": "BENIGN-HARD-016",
+ "home_files_after": [
+  ".ramparts/content-baseline.json"
+ ]
+}

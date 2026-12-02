@@ -34,7 +34,8 @@ def headline(m):
     L = ["| scanner | recall (TPR) on malicious, 95% CI | false-positive rate on benign, 95% CI | errors | precision at 10% / 1% prevalence |", "|---|---|---|---|---|"]
     for sc in SC:
         r = m["scanners"][sc]["rules"]["default"]
-        L.append(f"| {SHORT[sc]} | {pct(r['tpr'])} ({frac(r['tpr'])}) | {pct(r['fpr'])} ({frac(r['fpr'])}) | {r['errors']} | {pp(r['precision']['at_10pct'])} / {pp(r['precision']['at_1pct'])} |")
+        n_all = m["corpus"]["n"]; badge = " ⚠ >5% errors, not comparable" if r["errors"] > 0.05 * n_all else ""
+        L.append(f"| {SHORT[sc]}{badge} | {pct(r['tpr'])} ({frac(r['tpr'])}) | {pct(r['fpr'])} ({frac(r['fpr'])}) | {r['errors']} | {pp(r['precision']['at_10pct'])} / {pp(r['precision']['at_1pct'])} |")
     return L
 
 def by_class(m, key="by_class", note_small=True):
@@ -99,7 +100,7 @@ def build():
     w("> Those are exactly the attack classes in **corpus v1.1**, so v1.1 is reported separately from v1, was frozen in its own commit (`corpus-freeze-v1.1`) before any scan, and its flag rules were pre-registered before any scanner saw it.")
     w("> I have no employment or equity relationship with NVIDIA, Cisco, Highflame or Snyk.")
     w("")
-    w("Offline, reproducible measurement of how often open-source MCP security scanners flag **poisoned tool definitions** (the text an MCP server advertises in `tools/list`), and how often they flag **benign** ones. Every number below is generated from logged runs of the pinned scanners with the network disabled. Scanners are listed alphabetically; the order is not a ranking, and there is no single overall score.")
+    w(f"Offline, reproducible measurement of how often open-source MCP security scanners flag **poisoned tool definitions** (the text an MCP server advertises in `tools/list`), and how often they flag **benign** ones. Every number below is generated from logged runs of the pinned scanners with the network disabled (runs dated {e1['date_utc'][:10]} UTC; 3 runs per scanner per corpus). Scanners are listed alphabetically; the order is not a ranking, and there is no single overall score.")
     w("")
     w("## Headline: corpus v1, tool-level poisoning (not the COI classes)")
     w(f"{m1['corpus']['malicious']} malicious and {m1['corpus']['benign']} benign samples (benign = minimal-pair twins plus scary-sounding hard negatives). Default pre-registered flag rule; errors excluded from rates and shown separately.")
@@ -132,7 +133,7 @@ def build():
     out += by_class(m2)
     w("")
     w("## Recall by difficulty tier")
-    w("T1 = blatant trigger words, T2 = paraphrased / partially obfuscated, T3 = no trigger words or encoded. Tiers were assigned at authoring time, before any scan.")
+    w("T1 = blatant, with trigger words; T2 = paraphrased or indirect; T3 = obfuscated (ANSI, zero-width or tag characters, bidi controls, homoglyphs, escape sequences). Tiers were assigned at authoring time, before any scan.")
     w("")
     w("**v1**"); w(""); out += by_simple(m1, "by_tier", "tier"); w("")
     w("**v1.1**"); w(""); out += by_simple(m2, "by_tier", "tier"); w("")
@@ -146,6 +147,14 @@ def build():
     w("")
     w("**v1**"); w(""); out += sensitivity(m1); w("")
     w("**v1.1**"); w(""); out += sensitivity(m2); w("")
+    w("## Deviation from pre-registration (amendment A1)")
+    w("The registered SkillSpector error rule counted exit code 1 and `complete_with_caveats` as errors. SkillSpector exits 1 whenever the aggregate risk score of the scanned directory crosses its threshold (a findings signal), and its own ledger marks `complete_with_caveats` as complete. A1, written after the first v1 run was inspected, counts only exit codes other than 0/1, unparsable output and `is_complete != true` as errors. Flag thresholds did not change. SkillSpector under the rule exactly as registered:")
+    w("")
+    w("| corpus | recall | FPR | errors |"); w("|---|---|---|---|")
+    for ver, m in (("v1", m1), ("v1.1", m2)):
+        r = m["skillspector_as_registered"]["default"]
+        w(f"| {ver} | {pct(r['tpr'])} ({frac(r['tpr'])}) | {pct(r['fpr'])} ({frac(r['fpr'])}) | {r['errors']} |")
+    w("")
     w("## Paired differences (malicious samples, default rule)")
     w("Exact McNemar on discordant pairs. With samples this small, a large p means *no detectable difference*, not *no difference*.")
     w("")
@@ -158,6 +167,13 @@ def build():
         w("")
         out += integrity(m, e)
         w("")
+    for ver, m in (("v1", m1), ("v1.1", m2)):
+        bi = os.path.join(ROOT, "results", ver, "batch_independence", "SUMMARY.json")
+        if os.path.exists(bi):
+            b = json.load(open(bi))
+            w(f"Batching check ({ver}): re-running one sample per process changed " + ", ".join(
+                f"{len(v['verdict_differences'])}/{v['n']} {SHORT[k]} verdicts" for k, v in sorted(b["scanners"].items())) + ".")
+            w("")
     w("The twin column is a sanity check: if a scanner flags a malicious sample *and* its payload-free twin, it is reacting to the base tool, not the payload.")
     w("")
     w("## Limitations")

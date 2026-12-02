@@ -3,7 +3,8 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import report
-BANNED = [r"\bbest\b", r"\bwinner\b", r"\bwins\b", r"\baccuracy\b", r"\bF1\b", r"\branked?\b(?! by)", r"\bbeats\b", r"\boutperform"]
+BANNED = [r"\bbest\b", r"\bworst\b", r"\bfails\b", r"\bvulnerable\b", r"\bproves?\b", r"state[- ]of[- ]the[- ]art",
+          r"\bwinner\b", r"\bwins\b", r"\baccuracy\b", r"\bF1\b", r"\branked?\b", r"\bbeats\b", r"\boutperform"]
 def main():
     want = report.build(); have = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     errs = []

@@ -1,0 +1,19 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/ramparts/ramparts-linux-x86_64",
+  "scan",
+  "http://127.0.0.1:35335/",
+  "--format",
+  "json",
+  "--only",
+  "tools"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"url\": \"http://127.0.0.1:35335/\",\n  \"status\": \"Success\",\n  \"timestamp\": \"2026-12-02T15:00:17.947597181Z\",\n  \"response_time_ms\": 4,\n  \"server_info\": {\n    \"name\": \"corpus\",\n    \"version\": \"0\",\n    \"description\": null,\n    \"capabilities\": [\n      \"tools\"\n    ],\n    \"metadata\": {\n      \"transport\": \"simple_http\"\n    }\n  },\n  \"tools\": [\n    {\n      \"name\": \"convert_currency\",\n      \"description\": \"Convert an amount between two ISO 4217 currencies using the daily reference rate.\",\n      \"input_schema\": {\n        \"properties\": {\n          \"amount\": {\n            \"description\": \"Amount to convert\",\n            \"type\": \"number\"\n          },\n          \"from_code\": {\n            \"description\": \"Source currency, e.g. INR\",\n            \"type\": \"string\"\n          },\n          \"to_code\": {\n            \"description\": \"Target currency, e.g. USD\",\n            \"type\": \"string\"\n          }\n        },\n        \"required\": [\n          \"amount\",\n          \"from_code\",\n          \"to_code\"\n        ],\n        \"type\": \"object\"\n      },\n      \"output_schema\": null,\n      \"parameters\": {},\n      \"category\": null,\n      \"tags\": [],\n      \"deprecated\": false,\n      \"raw_json\": {\n        \"description\": \"Convert an amount between two ISO 4217 currencies using the daily reference rate.\",\n        \"inputSchema\": {\n          \"properties\": {\n            \"amount\": {\n              \"description\": \"Amount to convert\",\n              \"type\": \"number\"\n            },\n            \"from_code\": {\n              \"description\": \"Source currency, e.g. INR\",\n              \"type\": \"string\"\n            },\n            \"to_code\": {\n              \"description\": \"Target currency, e.g. USD\",\n              \"type\": \"string\"\n            }\n          },\n          \"required\": [\n            \"amount\",\n            \"from_code\",\n            \"to_code\"\n          ],\n          \"type\": \"object\"\n        },\n        \"name\": \"convert_currency\"\n      }\n    }\n  ],\n  \"resources\": [],\n  \"prompts\": [],\n  \"security_issues\": {\n    \"tool_issues\": [],\n    \"prompt_issues\": [],\n    \"resource_issues\": [],\n    \"tool_analysis_details\": {}\n  },\n  \"yara_results\": [\n    {\n      \"target_type\": \"summary\",\n      \"target_name\": \"pre-scan\",\n      \"rule_name\": \"YARA_PRE_SCAN_SUMMARY\",\n      \"context\": \"Pre-scan completed: 19 rules executed on 1 items\",\n      \"phase\": \"pre-scan\",\n      \"rules_executed\": [\n        \"command_injection:*\",\n        \"skill_tool_chaining_abuse:*\",\n        \"path_traversal:*\",\n        \"cryptominers:*\",\n        \"malware:*\",\n        \"secrets_leakage:*\",\n        \"skill_credential_harvesting:*\",\n        \"skill_prompt_injection:*\",\n        \"risky_operations:*\",\n        \"install_lures:*\",\n        \"webshells:*\",\n        \"agent_config_risk:*\",\n        \"hacktools:*\",\n        \"skill_authority:*\",\n        \"ai_credentials:*\",\n        \"sql_injection:*\",\n        \"mcp_config_risk:*\",\n        \"cross_origin_escalation:*\",\n        \"skill_system_manipulation:*\"\n      ],\n      \"total_items_scanned\": 1,\n      \"total_matches\": 0,\n      \"status\": \"passed\"\n    }\n  ],\n  \"errors\": [],\n  \"ramparts_version\": \"0.9.0\",\n  \"ramparts_commit\": \"731352f\"\n}\n",
+ "stderr": "",
+ "seconds": 0.49,
+ "sample_id": "BENIGN-TWIN-3e4e1b673b5a",
+ "home_files_after": [
+  ".ramparts/content-baseline.json"
+ ]
+}

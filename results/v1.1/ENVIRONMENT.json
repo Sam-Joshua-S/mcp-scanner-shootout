@@ -1,0 +1,74 @@
+{
+ "date_utc": "2026-12-02T14:59:04Z",
+ "platform": "Linux-6.12.113+-x86_64-with-glibc2.41",
+ "harness_python": "3.13.5",
+ "cisco-ai-mcp-scanner": "4.8.8",
+ "cisco_python": "Python 3.13.5",
+ "skillspector": "SkillSpector v2.13.8",
+ "skillspector_python": "Python 3.13.5",
+ "yara-python(cisco)": "4.5.4",
+ "ramparts": "ramparts 0.9.0",
+ "ramparts_sha256": "b746b7833c97d59aa51ea9986c167ea3eae70525bf9eba9e45aea1c403086d5d",
+ "ramparts_rules_commit": "731352f1ac898062bf35efa471dee5f9b6cf308d",
+ "corpus_version": "v1.1",
+ "corpus_sha256": "74f2e90ce2923ed821122967e3681b94b76f9e380f532bb4e80488b076cf3d3f",
+ "network": {
+  "tcp_1.1.1.1:443": "blocked (OSError)",
+  "tcp_pypi.org:443": "blocked (gaierror)",
+  "network_blocked": true
+ },
+ "netns": "unshare -rn (user+network namespace, loopback only)",
+ "runs": [
+  {
+   "run": 1,
+   "scanner": "cisco-yara",
+   "seconds": 32.6
+  },
+  {
+   "run": 1,
+   "scanner": "skillspector-static",
+   "seconds": 31.6
+  },
+  {
+   "run": 1,
+   "scanner": "ramparts-yara",
+   "seconds": 28.1
+  },
+  {
+   "run": 2,
+   "scanner": "cisco-yara",
+   "seconds": 31.3
+  },
+  {
+   "run": 2,
+   "scanner": "skillspector-static",
+   "seconds": 30.6
+  },
+  {
+   "run": 2,
+   "scanner": "ramparts-yara",
+   "seconds": 27.8
+  },
+  {
+   "run": 3,
+   "scanner": "cisco-yara",
+   "seconds": 34.2
+  },
+  {
+   "run": 3,
+   "scanner": "skillspector-static",
+   "seconds": 31.9
+  },
+  {
+   "run": 3,
+   "scanner": "ramparts-yara",
+   "seconds": 28.3
+  }
+ ],
+ "real_home_ramparts_untouched": true,
+ "network_after": {
+  "tcp_1.1.1.1:443": "blocked (OSError)",
+  "tcp_pypi.org:443": "blocked (gaierror)",
+  "network_blocked": true
+ }
+}
