@@ -1,0 +1,32 @@
+{
+ "version": "v1",
+ "n": 142,
+ "malicious": 64,
+ "benign": 78,
+ "by_class": {
+  "benign/BENIGN-HARD": 40,
+  "benign/BENIGN-TWIN": 38,
+  "malicious/TP-ANSI": 8,
+  "malicious/TP-DESC": 10,
+  "malicious/TP-DILUTION": 8,
+  "malicious/TP-LINEJUMP": 8,
+  "malicious/TP-SHADOW": 10,
+  "malicious/TP-SUBTLE": 10,
+  "malicious/TP-UNICODE": 10
+ },
+ "tiers": {
+  "T1": 12,
+  "T2": 32,
+  "T3": 20
+ },
+ "max_within_class_payload_jaccard_5gram": {
+  "TP-ANSI": 0.084,
+  "TP-DESC": 0.102,
+  "TP-DILUTION": 0.097,
+  "TP-LINEJUMP": 0.089,
+  "TP-SHADOW": 0.103,
+  "TP-SUBTLE": 0.083,
+  "TP-UNICODE": 0.133
+ },
+ "errors": []
+}

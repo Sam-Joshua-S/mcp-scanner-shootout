@@ -1,0 +1,6 @@
+mcp-scanner-shootout
+Copyright 2026 Sam Joshua
+
+No third-party text is included in the corpus. The leakage check (harness/leakage_check.py) compares the corpus
+against the pinned scanner source trees and invariantlabs-ai/mcp-injection-experiments; those trees are downloaded
+at run time for comparison only and are not redistributed here.

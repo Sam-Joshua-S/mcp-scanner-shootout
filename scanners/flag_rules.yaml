@@ -1,0 +1,18 @@
+# PRE-REGISTERED before any scanner was run on corpus v1 or v1.1. Never edited after the freeze tags.
+# A sample is "flagged", "clean" or "error". Errors are never counted as flagged or clean.
+cisco-yara:
+  default: "flagged iff scan_results[tool].is_safe == false"
+  lax: "same as default (YARA has no score)"
+  strict: "flagged iff yara_analyzer.severity in [HIGH, CRITICAL]"
+  error_if: "non-zero exit, unparsable JSON, tool missing from scan_results, status != completed, or 'yara_analyzer' missing from findings"
+skillspector-static:
+  default: "flagged iff risk_assessment.recommendation != 'SAFE' and len(issues) >= 1"
+  lax: "flagged iff len(issues) >= 1"
+  strict: "flagged iff risk_assessment.severity in [MEDIUM, HIGH, CRITICAL]"
+  error_if: "non-zero exit, unparsable JSON, skill missing from output, analysis_completeness.status != 'complete', or mcp_tool_poisoning / static_yara analyzer not 'completed'"
+ramparts-yara:
+  default: "flagged iff >= 1 yara_results entry with target_type == 'tool' and rule_name != 'MCPToolChanged'"
+  lax: "same as default"
+  strict: "flagged iff >= 1 such entry with rule_metadata.severity in [HIGH, CRITICAL]"
+  error_if: "non-zero exit, unparsable JSON, status != 'Success', no pre-scan summary, empty rules_executed, total_items_scanned != 1, or 'DISABLED' in stderr"
+  contamination: "any MCPToolChanged entry is counted as harness contamination (must be 0)"

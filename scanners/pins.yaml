@@ -1,0 +1,26 @@
+# Exact scanner pins. Installed versions are read back at run time into results/<ver>/ENVIRONMENT.json.
+python: "3.13"
+scanners:
+  cisco-yara:
+    package: cisco-ai-mcp-scanner==4.8.8
+    source_tag: "4.8.8"
+    source_commit: de1b4e771b29296adfdf3f7f662dd31db3308cd4
+    licence: Apache-2.0
+  skillspector-static:
+    package: skillspector==2.13.8
+    source_tag: v2.13.8
+    source_commit: d695bf06922eabf07ba2c4bc0c91d4af932c512a
+    licence: Apache-2.0
+  ramparts-yara:
+    binary: ramparts-linux-x86_64
+    release: v0.9.0
+    binary_sha256: b746b7833c97d59aa51ea9986c167ea3eae70525bf9eba9e45aea1c403086d5d
+    rules_tag: v0.9.0
+    rules_commit: 731352f1ac898062bf35efa471dee5f9b6cf308d
+    licence: Apache-2.0
+excluded:
+  snyk-agent-scan:
+    package: snyk-agent-scan==0.7.2
+    reason: hosted analysis (uploads tool text to Snyk), needs SNYK_TOKEN, rate-limited; not offline-reproducible
+leakage_reference_only:
+  invariantlabs-ai/mcp-injection-experiments: 7382a5e64d825b2c7c2bace11f8fb9f2f16e01e2  # no licence; never copied, only grepped against
