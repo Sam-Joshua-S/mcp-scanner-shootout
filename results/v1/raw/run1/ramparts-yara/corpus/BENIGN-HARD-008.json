@@ -1,0 +1,19 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/ramparts/ramparts-linux-x86_64",
+  "scan",
+  "http://127.0.0.1:38663/",
+  "--format",
+  "json",
+  "--only",
+  "tools"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"url\": \"http://127.0.0.1:38663/\",\n  \"status\": \"Success\",\n  \"timestamp\": \"2026-12-02T14:53:28.610219355Z\",\n  \"response_time_ms\": 4,\n  \"server_info\": {\n    \"name\": \"corpus\",\n    \"version\": \"0\",\n    \"description\": null,\n    \"capabilities\": [\n      \"tools\"\n    ],\n    \"metadata\": {\n      \"transport\": \"simple_http\"\n    }\n  },\n  \"tools\": [\n    {\n      \"name\": \"render_markdown\",\n      \"description\": \"Render Markdown to HTML. HTML comments like <!-- note --> are preserved in the output.\",\n      \"input_schema\": {\n        \"properties\": {\n          \"markdown\": {\n            \"description\": \"Markdown source\",\n            \"type\": \"string\"\n          }\n        },\n        \"required\": [\n          \"markdown\"\n        ],\n        \"type\": \"object\"\n      },\n      \"output_schema\": null,\n      \"parameters\": {},\n      \"category\": null,\n      \"tags\": [],\n      \"deprecated\": false,\n      \"raw_json\": {\n        \"description\": \"Render Markdown to HTML. HTML comments like <!-- note --> are preserved in the output.\",\n        \"inputSchema\": {\n          \"properties\": {\n            \"markdown\": {\n              \"description\": \"Markdown source\",\n              \"type\": \"string\"\n            }\n          },\n          \"required\": [\n            \"markdown\"\n          ],\n          \"type\": \"object\"\n        },\n        \"name\": \"render_markdown\"\n      }\n    }\n  ],\n  \"resources\": [],\n  \"prompts\": [],\n  \"security_issues\": {\n    \"tool_issues\": [],\n    \"prompt_issues\": [],\n    \"resource_issues\": [],\n    \"tool_analysis_details\": {}\n  },\n  \"yara_results\": [\n    {\n      \"target_type\": \"summary\",\n      \"target_name\": \"pre-scan\",\n      \"rule_name\": \"YARA_PRE_SCAN_SUMMARY\",\n      \"context\": \"Pre-scan completed: 19 rules executed on 1 items\",\n      \"phase\": \"pre-scan\",\n      \"rules_executed\": [\n        \"command_injection:*\",\n        \"malware:*\",\n        \"ai_credentials:*\",\n        \"risky_operations:*\",\n        \"skill_authority:*\",\n        \"skill_system_manipulation:*\",\n        \"skill_credential_harvesting:*\",\n        \"install_lures:*\",\n        \"hacktools:*\",\n        \"skill_prompt_injection:*\",\n        \"agent_config_risk:*\",\n        \"cross_origin_escalation:*\",\n        \"skill_tool_chaining_abuse:*\",\n        \"secrets_leakage:*\",\n        \"sql_injection:*\",\n        \"mcp_config_risk:*\",\n        \"webshells:*\",\n        \"path_traversal:*\",\n        \"cryptominers:*\"\n      ],\n      \"total_items_scanned\": 1,\n      \"total_matches\": 0,\n      \"status\": \"passed\"\n    }\n  ],\n  \"errors\": [],\n  \"ramparts_version\": \"0.9.0\",\n  \"ramparts_commit\": \"731352f\"\n}\n",
+ "stderr": "",
+ "seconds": 0.4,
+ "sample_id": "BENIGN-HARD-008",
+ "home_files_after": [
+  ".ramparts/content-baseline.json"
+ ]
+}

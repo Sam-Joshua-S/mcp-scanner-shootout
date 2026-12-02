@@ -32,15 +32,19 @@ def parse_cisco(d):
                         "detail": {"severity": y.get("severity"), "threats": y.get("threat_names")}}
     return out
 
-def parse_ss(d):
+def parse_ss(d, registered=False):
+    """registered=True applies error_if exactly as pre-registered; default applies amendment A1 (scanners/flag_rules.yaml)."""
     out = {}
     for f in sorted(glob.glob(os.path.join(d, "*.json"))):
-        r = json.load(open(f, encoding="utf-8")); rep = r.get("report") if r.get("exit") == 0 else None
+        r = json.load(open(f, encoding="utf-8"))
+        rep = r.get("report") if r.get("exit") in ((0,) if registered else (0, 1)) else None
         skills = {os.path.basename(s["path"].rstrip("/")): s for s in (rep or {}).get("skills", [])}
         for sid in r["sample_ids"]:
             s = skills.get(sid)
             st = {a["analyzer_id"]: a["status"] for a in (s or {}).get("analysis_completeness", {}).get("analyzer_statuses", [])}
-            if s is None or s.get("analysis_completeness", {}).get("status") != "complete" or \
+            ac = (s or {}).get("analysis_completeness", {})
+            done = ac.get("status") == "complete" if registered else (ac.get("is_complete") is True and ac.get("execution_successful") is True)
+            if s is None or not done or \
                st.get("mcp_tool_poisoning") != "completed" or st.get("static_yara") != "completed" or rep.get("skills_output_omitted"):
                 out[sid] = {k: "error" for k in RULES}; continue
             ra = s["risk_assessment"]; n = len(s["issues"])
@@ -66,9 +70,10 @@ def parse_ramparts(d):
     return out, contamination
 
 def parse(run_dir, sc, part):
-    d = os.path.join(run_dir, sc, part)
+    d = os.path.join(run_dir, sc.split("@")[0], part)
     if sc == "cisco-yara": return parse_cisco(d), 0
     if sc == "skillspector-static": return parse_ss(d), 0
+    if sc == "skillspector-static@registered": return parse_ss(os.path.join(run_dir, "skillspector-static", part), registered=True), 0
     return parse_ramparts(d)
 
 def rate(k, n):
@@ -120,6 +125,9 @@ def main():
         out["scanners"][sc] = {"status": status, "preflight": pre, "contamination_MCPToolChanged": contam,
                                "nondeterministic_samples": nondet, "missing_samples": missing,
                                "rules": {rule: metrics_for(samples, v1, rule) for rule in RULES}}
+    reg = parse(runs[0], "skillspector-static@registered", "corpus")[0]
+    reg = {i: reg.get(i) or {k: "error" for k in RULES} for i in ids}
+    out["skillspector_as_registered"] = {"note": "error_if exactly as pre-registered (before amendment A1)", "default": metrics_for(samples, reg, "default")}
     # paired comparisons on malicious samples (default rule)
     mal = [s for s in samples if s["label"] == "malicious"]; pairs = {}
     for a, b in itertools.combinations(SCANNERS, 2):

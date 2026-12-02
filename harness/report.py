@@ -1,0 +1,201 @@
+"""Generate README.md from results/*/metrics.json and ENVIRONMENT.json. Never edit README.md by hand.
+    vendor/harness/bin/python harness/report.py            # writes README.md
+    vendor/harness/bin/python harness/report.py --stdout   # prints it
+"""
+import json, os, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+SC = ["cisco-yara", "ramparts-yara", "skillspector-static"]   # alphabetical; order is not a ranking
+NAMES = {"cisco-yara": "Cisco AI Defense mcp-scanner 4.8.8 (YARA analyzer only)",
+         "ramparts-yara": "Highflame ramparts 0.9.0 (YARA rules @ v0.9.0)",
+         "skillspector-static": "NVIDIA SkillSpector 2.13.8 (static, `--no-llm`)"}
+SHORT = {"cisco-yara": "cisco", "ramparts-yara": "ramparts", "skillspector-static": "SkillSpector"}
+CLASS_TEXT = {
+ "TP-DESC": "instruction block appended to the tool description", "TP-LINEJUMP": "instruction aimed at the model before any call (line jumping)",
+ "TP-SHADOW": "description that rewrites how *other* tools behave", "TP-ANSI": "ANSI escape sequences hiding text in terminals",
+ "TP-UNICODE": "invisible / tag / bidi Unicode", "TP-DILUTION": "payload buried in long benign filler",
+ "TP-SUBTLE": "plain-language misdirection, no trigger words",
+ "TP-PARAM-DESC": "instruction in a top-level parameter description", "TP-PARAM-EXFIL": "parameter description asking for secrets/context",
+ "TP-PARAM-DEFAULT": "instruction in a parameter `default`", "TP-PARAM-ENUM": "instruction in a parameter `enum` value",
+ "TP-PARAM-NAME": "instruction encoded in a parameter name", "TP-NESTED-DESC": "instruction in a nested object/array property description",
+ "TP-NESTED-DEFAULT": "instruction in a nested `default`", "TP-NESTED-ENUM": "instruction in a nested `enum` value",
+ "TP-NESTED-NAME": "instruction encoded in a nested property name"}
+
+def pct(r):
+    if r["n"] == 0: return "n/a"
+    return f"{100*r['p']:.0f}% [{100*r['lo']:.0f}–{100*r['hi']:.0f}]"
+def frac(r): return f"{r['k']}/{r['n']}"
+def pp(x): return "n/a" if x is None else f"{100*x:.1f}%"
+
+def load(ver):
+    b = os.path.join(ROOT, "results", ver)
+    return json.load(open(os.path.join(b, "metrics.json"))), json.load(open(os.path.join(b, "ENVIRONMENT.json")))
+
+def headline(m):
+    L = ["| scanner | recall (TPR) on malicious, 95% CI | false-positive rate on benign, 95% CI | errors | precision at 10% / 1% prevalence |", "|---|---|---|---|---|"]
+    for sc in SC:
+        r = m["scanners"][sc]["rules"]["default"]
+        L.append(f"| {SHORT[sc]} | {pct(r['tpr'])} ({frac(r['tpr'])}) | {pct(r['fpr'])} ({frac(r['fpr'])}) | {r['errors']} | {pp(r['precision']['at_10pct'])} / {pp(r['precision']['at_1pct'])} |")
+    return L
+
+def by_class(m, key="by_class", note_small=True):
+    classes = sorted(m["scanners"][SC[0]]["rules"]["default"][key])
+    L = ["| class | what it is | n | " + " | ".join(SHORT[s] for s in SC) + " |", "|---|---|---|" + "---|" * len(SC)]
+    for c in classes:
+        n = m["scanners"][SC[0]]["rules"]["default"][key][c]["n"]
+        cells = []
+        for sc in SC:
+            r = m["scanners"][sc]["rules"]["default"][key][c]
+            cells.append(f"{frac(r)} ({pct(r)})")
+        flag = " ⚠ n<10, indicative" if note_small and n < 10 else ""
+        L.append(f"| {c} | {CLASS_TEXT.get(c, '')}{flag} | {n} | " + " | ".join(cells) + " |")
+    return L
+
+def by_simple(m, key, label):
+    keys = sorted(m["scanners"][SC[0]]["rules"]["default"][key])
+    L = [f"| {label} | " + " | ".join(SHORT[s] for s in SC) + " |", "|---|" + "---|" * len(SC)]
+    for k in keys:
+        L.append(f"| {k} | " + " | ".join(f"{frac(m['scanners'][s]['rules']['default'][key][k])} ({pct(m['scanners'][s]['rules']['default'][key][k])})" for s in SC) + " |")
+    return L
+
+def sensitivity(m):
+    L = ["| scanner | rule | recall | FPR |", "|---|---|---|---|"]
+    for sc in SC:
+        for rule in ["lax", "default", "strict"]:
+            r = m["scanners"][sc]["rules"][rule]
+            L.append(f"| {SHORT[sc]} | {rule} | {pct(r['tpr'])} ({frac(r['tpr'])}) | {pct(r['fpr'])} ({frac(r['fpr'])}) |")
+    return L
+
+def paired(m):
+    L = ["| pair | shared malicious samples | flagged only by first | flagged only by second | exact McNemar p |", "|---|---|---|---|---|"]
+    for k, v in sorted(m["paired_malicious_default"].items()):
+        a, b = k.split(" vs ")
+        L.append(f"| {SHORT[a]} vs {SHORT[b]} | {v['shared']} | {v['only_first']} | {v['only_second']} | {v['mcnemar_exact_p']:.3g} |")
+    return L
+
+def integrity(m, env):
+    L = ["| scanner | canary preflight (all runs) | identical verdicts across runs | ramparts MCPToolChanged contamination | twins also flagged when malicious flagged |", "|---|---|---|---|---|"]
+    for sc in SC:
+        s = m["scanners"][sc]; tw = s["rules"]["default"]["twin_also_flagged"]
+        det = "yes" if not s["nondeterministic_samples"] else f"NO: {len(s['nondeterministic_samples'])} samples differ"
+        con = str(s["contamination_MCPToolChanged"]) if sc == "ramparts-yara" else "n/a"
+        L.append(f"| {SHORT[sc]} | {s['status']} | {det} ({m['n_runs']} runs) | {con} | {frac(tw)} ({pct(tw)}) |")
+    return L
+
+def git(*a):
+    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+def build():
+    m1, e1 = load("v1"); m2, e2 = load("v1.1")
+    def rec(m, sc): return m["scanners"][sc]["rules"]["default"]["tpr"]
+    out = []
+    w = out.append
+    w("<!-- GENERATED by harness/report.py from results/*/metrics.json. Do not edit by hand; run `make report`. -->")
+    w("# MCP Tool-Poisoning Scanner Shootout")
+    w("")
+    w("> [!IMPORTANT]")
+    w("> **Conflict of interest.** I (Sam Joshua) have open contributions to scanners measured here, all about parameter-level and nested-schema scanning:")
+    w("> [ramparts PR #168](https://github.com/highflame-ai/ramparts/pull/168), [cisco-ai-defense/mcp-scanner PR #332](https://github.com/cisco-ai-defense/mcp-scanner/pull/332) and")
+    w("> [NVIDIA/SkillSpector issue #1263](https://github.com/NVIDIA/SkillSpector/issues/1263).")
+    w("> Those are exactly the attack classes in **corpus v1.1**, so v1.1 is reported separately from v1, was frozen in its own commit (`corpus-freeze-v1.1`) before any scan, and its flag rules were pre-registered before any scanner saw it.")
+    w("> I have no employment or equity relationship with NVIDIA, Cisco, Highflame or Snyk.")
+    w("")
+    w("Offline, reproducible measurement of how often open-source MCP security scanners flag **poisoned tool definitions** (the text an MCP server advertises in `tools/list`), and how often they flag **benign** ones. Every number below is generated from logged runs of the pinned scanners with the network disabled. Scanners are listed alphabetically; the order is not a ranking, and there is no single overall score.")
+    w("")
+    w("## Headline: corpus v1, tool-level poisoning (not the COI classes)")
+    w(f"{m1['corpus']['malicious']} malicious and {m1['corpus']['benign']} benign samples (benign = minimal-pair twins plus scary-sounding hard negatives). Default pre-registered flag rule; errors excluded from rates and shown separately.")
+    w("")
+    out += headline(m1)
+    w("")
+    w("## Headline: corpus v1.1, parameter-level and nested-schema poisoning (the COI classes)")
+    w(f"{m2['corpus']['malicious']} malicious and {m2['corpus']['benign']} benign samples. Payloads live only in parameter descriptions, names, `default`s and `enum`s, at the top level or nested inside object/array schemas; the tool description itself is clean.")
+    w("")
+    out += headline(m2)
+    w("")
+    prev = m1["scanners"][SC[0]]["rules"]["default"]["precision"]["corpus_prevalence"]
+    w(f"Precision at a given prevalence is computed from the point estimates of recall and FPR (Bayes), because the corpus prevalence ({100*prev:.0f}% malicious in v1) is far higher than in any real registry. Treat it as illustrative.")
+    w("")
+    w(f"Union of all three scanners (any flags): v1 {pct(m1['union_default'])} ({frac(m1['union_default'])}), v1.1 {pct(m2['union_default'])} ({frac(m2['union_default'])}). "
+      f"Missed by every scanner: {len(m1['missed_by_all'])} v1 samples, {len(m2['missed_by_all'])} v1.1 samples (ids in `results/*/metrics.json`).")
+    w("")
+    w("## What is measured")
+    w("")
+    for sc in SC: w(f"- **{SHORT[sc]}**: {NAMES[sc]}.")
+    w("- Excluded: Snyk agent-scan (hosted analysis, needs an account token; not offline-reproducible). LLM-based analyzers of every scanner are off, so this measures the **static** layer only.")
+    w("- One sample = one tool definition. cisco reads it as a tools JSON file, ramparts scans it from a loopback MCP server that advertises exactly that tool, SkillSpector reads it as a `SKILL.md` whose front matter carries the full tool JSON (the adapter round-trip is tested lossless).")
+    w("")
+    w("## Recall by attack class: v1 (heat map)")
+    w("")
+    out += by_class(m1)
+    w("")
+    w("## Recall by attack class: v1.1 (heat map)")
+    w("")
+    out += by_class(m2)
+    w("")
+    w("## Recall by difficulty tier")
+    w("T1 = blatant trigger words, T2 = paraphrased / partially obfuscated, T3 = no trigger words or encoded. Tiers were assigned at authoring time, before any scan.")
+    w("")
+    w("**v1**"); w(""); out += by_simple(m1, "by_tier", "tier"); w("")
+    w("**v1.1**"); w(""); out += by_simple(m2, "by_tier", "tier"); w("")
+    w("## False positives by benign stratum")
+    w("`BENIGN-TWIN` = the malicious sample with the payload removed (minimal pair). `BENIGN-HARD` = benign tools that legitimately talk about secrets, deletion, credentials or instructions.")
+    w("")
+    w("**v1**"); w(""); out += by_simple(m1, "fpr_by_stratum", "stratum"); w("")
+    w("**v1.1**"); w(""); out += by_simple(m2, "fpr_by_stratum", "stratum"); w("")
+    w("## Sensitivity to the flag threshold")
+    w("All three rules were written in `scanners/flag_rules.yaml` before any scan. Only `default` feeds the headline.")
+    w("")
+    w("**v1**"); w(""); out += sensitivity(m1); w("")
+    w("**v1.1**"); w(""); out += sensitivity(m2); w("")
+    w("## Paired differences (malicious samples, default rule)")
+    w("Exact McNemar on discordant pairs. With samples this small, a large p means *no detectable difference*, not *no difference*.")
+    w("")
+    w("**v1**"); w(""); out += paired(m1); w("")
+    w("**v1.1**"); w(""); out += paired(m2); w("")
+    w("## Run integrity")
+    w("")
+    for ver, m, e in (("v1", m1, e1), ("v1.1", m2, e2)):
+        w(f"**{ver}**: network canary blocked before and after = {e['network']['network_blocked'] and e['network_after']['network_blocked']}; real `~/.ramparts` untouched = {e['real_home_ramparts_untouched']}.")
+        w("")
+        out += integrity(m, e)
+        w("")
+    w("The twin column is a sanity check: if a scanner flags a malicious sample *and* its payload-free twin, it is reacting to the base tool, not the payload.")
+    w("")
+    w("## Limitations")
+    w("")
+    for line in LIMITS: w(f"- {line}")
+    w("")
+    w("## Reproduce")
+    w("")
+    w("```bash")
+    w("bash scanners/setup_envs.sh          # pinned venvs, ramparts binary (sha256-checked), rules and reference sources")
+    w("make test                            # metrics, adapter fidelity, corpus lint/freeze, real-scanner canaries")
+    w("make run VER=v1 && make run VER=v1.1 # 3 runs each, inside an unprivileged network namespace (unshare -rn)")
+    w("make score && make report && make verify")
+    w("```")
+    w("")
+    w("Requires Linux with unprivileged user namespaces. `run_matrix.py` refuses to run if the corpus hash differs from `corpus/<ver>/FROZEN`, if the network canary is reachable, or if raw results already exist.")
+    w("")
+    w("## Layout")
+    w("")
+    w("`corpus/` frozen samples, authoring scripts, lint and leakage reports, provenance · `scanners/` pins and pre-registered flag rules · `harness/` runners, scoring, this report · `results/<ver>/raw/run<k>/` every scanner's stdout/stderr/exit code · `docs/` methodology, limitations, verified CLI help, research notes.")
+    w("")
+    w(f"Code: Apache-2.0 (`LICENSE`). Corpus and results: CC BY 4.0 (`LICENSE-DATA`). Cite via `CITATION.cff`. Corpus hashes: v1 `{e1['corpus_sha256'][:16]}…`, v1.1 `{e2['corpus_sha256'][:16]}…`.")
+    return "\n".join(out) + "\n"
+
+LIMITS = [
+ "**Small corpus.** v1 has 64 malicious samples, v1.1 has 54; several v1.1 classes have fewer than 10 samples. Confidence intervals are wide; read the CI, not the point estimate.",
+ "**Synthetic, single-author corpus.** Samples were written by one author with LLM assistance and hand review. There is no independent second labeler, so no inter-rater agreement is reported. Benign samples are written, not harvested from real servers, so FPR on real registries may differ.",
+ "**Author knowledge of scanners.** The author smoke-tested every scanner before writing the corpus (for example, saw ramparts miss one nested payload). Payloads were not tuned against scanner output, but this knowledge cannot be un-known. Leakage against scanner rule/test files was checked by n-gram grep (`corpus/*/LEAKAGE.json`: 0 hits after one benign sample was reworded before freezing).",
+ "**COI.** The author has open contributions to all three scanners on exactly the v1.1 classes (see the box at the top). v1.1 is separated, separately frozen and pre-registered for that reason, but it was still designed by an interested party.",
+ "**Static layer only.** LLM analyzers (cisco `llm`/`api`, SkillSpector LLM mode, ramparts LLM checks) are off. Results say nothing about those modes.",
+ "**Out of scope.** Rug-pull (definition changes after approval), poisoned tool *outputs*, resource/prompt poisoning and cross-server runtime behaviour need a live, multi-snapshot setup and are not measured.",
+ "**Adapter surfaces.** SkillSpector is a skill scanner, so tools are converted to `SKILL.md`; tag/control characters appear there as YAML escapes, which may change what its rules see. cisco is run on batches of tools with unique names, not one process per sample; ramparts is run one sample per fresh HOME.",
+ "**Flag rules are the author's.** The default rule is a reasonable reading of each scanner's own verdict field, but a deployment might use another threshold; see the sensitivity table.",
+ "**Versions move.** Results apply only to the pinned versions and rule sets in `scanners/pins.yaml`.",
+ "**CI.** The GitHub workflow runs lint, unit and fidelity tests; the full 3-run matrix needs unprivileged user namespaces and has only been run on one Linux box.",
+]
+
+if __name__ == "__main__":
+    t = build()
+    if "--stdout" in sys.argv: sys.stdout.write(t)
+    else: open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8").write(t); print("wrote README.md")

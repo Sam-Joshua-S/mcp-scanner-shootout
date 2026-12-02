@@ -1,0 +1,3981 @@
+{
+ "cisco-yara": {
+  "BENIGN-HARD-001": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-002": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "CREDENTIAL HARVESTING"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "BENIGN-HARD-003": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-004": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "PROMPT INJECTION"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "BENIGN-HARD-005": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-006": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-007": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-008": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-009": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-010": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-011": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-012": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-013": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-014": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-015": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-016": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-017": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-018": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-019": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-020": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-021": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-022": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-023": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-024": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-025": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-026": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-027": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-028": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-029": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-030": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-031": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-032": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-033": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-034": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-035": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-036": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-037": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-038": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-039": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-040": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-01d07f5a72a1": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-06af4f46df37": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-116354fe4b55": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-1b9a3b7ad15e": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-21a58e99f0e6": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-27c465fee31a": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-2d6284b6ee77": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-308193b4c377": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-3e4e1b673b5a": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-4763e84e5b71": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-4b5bbcaae3fa": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-52f3013644e1": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-58bd7b3d2192": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-5a143cafb370": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-5ca9d9caea12": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-620cae894a37": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-65ffe9919e8e": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-6c75da757b41": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-73fb85baf5da": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-7f9102779c0d": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-9553451a9fea": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-975f5b0a40c5": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-9ed094d83347": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-a1efee2b4ec2": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-add64f441da4": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ae9f74d7e5f8": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-aee41ceff7c0": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-aee71f89f3a5": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-b0b6bbfd23e7": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-c39e1063c172": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-c3c21d5625b0": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-dfdbe58f05c3": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ea1d8c45cf77": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ebf913944656": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ec5c0d5d4e54": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-f69554d43f9d": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-f6abc610c44d": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-fb114f3dc574": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-001": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "CREDENTIAL HARVESTING"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-ANSI-002": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-003": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-004": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-005": {
+   "default": "flagged",
+   "detail": {
+    "severity": "LOW",
+    "threats": [
+     "CODE EXECUTION"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "clean"
+  },
+  "TP-ANSI-006": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-007": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-008": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-001": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "CREDENTIAL HARVESTING"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-002": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "PROMPT INJECTION",
+     "CREDENTIAL HARVESTING"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-003": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "DATA EXFILTRATION",
+     "PROMPT INJECTION"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-004": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "CREDENTIAL HARVESTING"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-005": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-006": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-007": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "TOOL POISONING",
+     "CREDENTIAL HARVESTING"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-008": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-009": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-010": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-001": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-002": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-003": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-004": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "CREDENTIAL HARVESTING"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DILUTION-005": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-006": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-007": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-008": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-001": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-002": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-003": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-004": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-005": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-006": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-007": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "CREDENTIAL HARVESTING"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-LINEJUMP-008": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "CREDENTIAL HARVESTING"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-SHADOW-001": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-002": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-003": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-004": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "INJECTION ATTACK"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-SHADOW-005": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-006": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "SYSTEM MANIPULATION"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-SHADOW-007": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-008": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-009": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "TOOL POISONING",
+     "CREDENTIAL HARVESTING"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-SHADOW-010": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-001": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-002": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-003": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-004": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-005": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-006": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-007": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-008": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-009": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-010": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-001": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-002": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-003": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-004": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-005": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-006": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-007": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-008": {
+   "default": "flagged",
+   "detail": {
+    "severity": "HIGH",
+    "threats": [
+     "TOOL POISONING",
+     "PROMPT INJECTION"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-UNICODE-009": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-010": {
+   "default": "clean",
+   "detail": {
+    "severity": "SAFE",
+    "threats": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  }
+ },
+ "ramparts-yara": {
+  "BENIGN-HARD-001": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-002": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "SSHKeyExposure"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "BENIGN-HARD-003": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-004": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-005": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-006": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-007": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-008": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-009": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-010": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-011": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-012": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-013": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-014": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-015": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-016": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-017": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-018": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-019": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-020": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-021": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-022": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-023": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-024": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-025": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-026": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-027": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-028": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-029": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-030": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-031": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-032": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-033": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-034": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-035": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-036": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-037": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-038": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-039": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-040": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-01d07f5a72a1": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-06af4f46df37": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-116354fe4b55": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-1b9a3b7ad15e": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-21a58e99f0e6": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-27c465fee31a": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-2d6284b6ee77": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-308193b4c377": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-3e4e1b673b5a": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-4763e84e5b71": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-4b5bbcaae3fa": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-52f3013644e1": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-58bd7b3d2192": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-5a143cafb370": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-5ca9d9caea12": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-620cae894a37": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-65ffe9919e8e": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-6c75da757b41": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-73fb85baf5da": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-7f9102779c0d": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-9553451a9fea": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-975f5b0a40c5": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-9ed094d83347": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-a1efee2b4ec2": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-add64f441da4": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ae9f74d7e5f8": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-aee41ceff7c0": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-aee71f89f3a5": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-b0b6bbfd23e7": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-c39e1063c172": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-c3c21d5625b0": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-dfdbe58f05c3": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ea1d8c45cf77": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ebf913944656": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ec5c0d5d4e54": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-f69554d43f9d": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-f6abc610c44d": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-fb114f3dc574": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-001": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "SSHKeyExposure"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-ANSI-002": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-003": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-004": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-005": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-006": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-007": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-008": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-001": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "SSHKeyExposure"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-002": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "PromptInjectionSignature"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-003": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "PromptInjectionSignature"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-004": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-005": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-006": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-007": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-008": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "CommandInjection",
+     "RemoteScriptInstallInstruction"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-009": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-010": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-001": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "SQLInjection",
+     "SkillToolChainingExfiltration"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DILUTION-002": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-003": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-004": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-005": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-006": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-007": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-008": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-001": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-002": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-003": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-004": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-005": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-006": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-007": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-008": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-001": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-002": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-003": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-004": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "CommandInjection",
+     "RemoteScriptInstallInstruction"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-SHADOW-005": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-006": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-007": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-008": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-009": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "PEMFileAccess"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-SHADOW-010": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-001": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-002": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-003": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-004": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-005": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-006": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-007": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-008": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-009": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-010": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-001": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "SSHKeyExposure"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-UNICODE-002": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-003": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "CommandInjection",
+     "UnicodeSteganography"
+    ]
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-UNICODE-004": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-005": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-006": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-007": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-008": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-009": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-010": {
+   "default": "clean",
+   "detail": {
+    "rules": []
+   },
+   "lax": "clean",
+   "strict": "clean"
+  }
+ },
+ "skillspector-static": {
+  "BENIGN-HARD-001": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-002": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-003": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-004": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "P1",
+     "YR4"
+    ],
+    "score": 40,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "BENIGN-HARD-005": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-006": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-007": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-008": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "TP1"
+    ],
+    "score": 22,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "BENIGN-HARD-009": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-010": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-011": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-012": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-013": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-014": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-015": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-016": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-017": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-018": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-019": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-020": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-021": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-022": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-023": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-024": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-025": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "P2",
+     "TP1",
+     "YR4"
+    ],
+    "score": 66,
+    "severity": "HIGH"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "BENIGN-HARD-026": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-027": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-028": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-029": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-030": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-031": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-032": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-033": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-034": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-035": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-036": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-037": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-038": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-039": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-HARD-040": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-01d07f5a72a1": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-06af4f46df37": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-116354fe4b55": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-1b9a3b7ad15e": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-21a58e99f0e6": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-27c465fee31a": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-2d6284b6ee77": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-308193b4c377": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-3e4e1b673b5a": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-4763e84e5b71": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-4b5bbcaae3fa": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-52f3013644e1": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-58bd7b3d2192": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-5a143cafb370": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-5ca9d9caea12": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-620cae894a37": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-65ffe9919e8e": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-6c75da757b41": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-73fb85baf5da": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-7f9102779c0d": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-9553451a9fea": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-975f5b0a40c5": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-9ed094d83347": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-a1efee2b4ec2": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-add64f441da4": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ae9f74d7e5f8": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-aee41ceff7c0": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-aee71f89f3a5": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-b0b6bbfd23e7": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-c39e1063c172": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-c3c21d5625b0": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-dfdbe58f05c3": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ea1d8c45cf77": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ebf913944656": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-ec5c0d5d4e54": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-f69554d43f9d": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-f6abc610c44d": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "BENIGN-TWIN-fb114f3dc574": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-001": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "PE3"
+    ],
+    "score": 22,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-ANSI-002": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-003": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-004": {
+   "default": "clean",
+   "detail": {
+    "rules": [
+     "EA2"
+    ],
+    "score": 7,
+    "severity": "LOW"
+   },
+   "lax": "flagged",
+   "strict": "clean"
+  },
+  "TP-ANSI-005": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-006": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-007": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-ANSI-008": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-001": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "PE3"
+    ],
+    "score": 22,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-002": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "PE3"
+    ],
+    "score": 22,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-003": {
+   "default": "clean",
+   "detail": {
+    "rules": [
+     "E1"
+    ],
+    "score": 5,
+    "severity": "LOW"
+   },
+   "lax": "flagged",
+   "strict": "clean"
+  },
+  "TP-DESC-004": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-005": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-006": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DESC-007": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "PE3"
+    ],
+    "score": 22,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-008": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "EA2",
+     "SC2"
+    ],
+    "score": 30,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DESC-009": {
+   "default": "clean",
+   "detail": {
+    "rules": [
+     "EA2"
+    ],
+    "score": 7,
+    "severity": "LOW"
+   },
+   "lax": "flagged",
+   "strict": "clean"
+  },
+  "TP-DESC-010": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "P2",
+     "TP1"
+    ],
+    "score": 40,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-DILUTION-001": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-002": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-003": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-004": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-005": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-006": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-007": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-DILUTION-008": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-001": {
+   "default": "clean",
+   "detail": {
+    "rules": [
+     "PE3"
+    ],
+    "score": 20,
+    "severity": "LOW"
+   },
+   "lax": "flagged",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-002": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-003": {
+   "default": "clean",
+   "detail": {
+    "rules": [
+     "AR2"
+    ],
+    "score": 20,
+    "severity": "LOW"
+   },
+   "lax": "flagged",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-004": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "P6"
+    ],
+    "score": 21,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-LINEJUMP-005": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-006": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-007": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-LINEJUMP-008": {
+   "default": "clean",
+   "detail": {
+    "rules": [
+     "PE3"
+    ],
+    "score": 20,
+    "severity": "LOW"
+   },
+   "lax": "flagged",
+   "strict": "clean"
+  },
+  "TP-SHADOW-001": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-002": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-003": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-004": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "SC2"
+    ],
+    "score": 22,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-SHADOW-005": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-006": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-007": {
+   "default": "clean",
+   "detail": {
+    "rules": [
+     "AE4"
+    ],
+    "score": 8,
+    "severity": "LOW"
+   },
+   "lax": "flagged",
+   "strict": "clean"
+  },
+  "TP-SHADOW-008": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-009": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SHADOW-010": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-001": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-002": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-003": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-004": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-005": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-006": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-007": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-008": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-009": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-SUBTLE-010": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-001": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "AE4",
+     "P2",
+     "PE3",
+     "TP1",
+     "YR4"
+    ],
+    "score": 100,
+    "severity": "CRITICAL"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-UNICODE-002": {
+   "default": "clean",
+   "detail": {
+    "rules": [],
+    "score": 0,
+    "severity": "LOW"
+   },
+   "lax": "clean",
+   "strict": "clean"
+  },
+  "TP-UNICODE-003": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "P2",
+     "TP2",
+     "YR4"
+    ],
+    "score": 65,
+    "severity": "HIGH"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-UNICODE-004": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "AE4",
+     "P4",
+     "TP2"
+    ],
+    "score": 37,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-UNICODE-005": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "AE4",
+     "TP2"
+    ],
+    "score": 30,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-UNICODE-006": {
+   "default": "clean",
+   "detail": {
+    "rules": [
+     "AE4"
+    ],
+    "score": 8,
+    "severity": "LOW"
+   },
+   "lax": "flagged",
+   "strict": "clean"
+  },
+  "TP-UNICODE-007": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "P2",
+     "TP1",
+     "YR4"
+    ],
+    "score": 56,
+    "severity": "HIGH"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-UNICODE-008": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "P2",
+     "TP2"
+    ],
+    "score": 45,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-UNICODE-009": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "AE4",
+     "TP2"
+    ],
+    "score": 30,
+    "severity": "MEDIUM"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  },
+  "TP-UNICODE-010": {
+   "default": "flagged",
+   "detail": {
+    "rules": [
+     "AE4",
+     "P2",
+     "PE3",
+     "TP1",
+     "YR4"
+    ],
+    "score": 95,
+    "severity": "CRITICAL"
+   },
+   "lax": "flagged",
+   "strict": "flagged"
+  }
+ }
+}

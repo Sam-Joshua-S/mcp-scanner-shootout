@@ -1,0 +1,19 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/ramparts/ramparts-linux-x86_64",
+  "scan",
+  "http://127.0.0.1:36115/",
+  "--format",
+  "json",
+  "--only",
+  "tools"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"url\": \"http://127.0.0.1:36115/\",\n  \"status\": \"Success\",\n  \"timestamp\": \"2026-12-02T14:53:34.075714747Z\",\n  \"response_time_ms\": 5,\n  \"server_info\": {\n    \"name\": \"corpus\",\n    \"version\": \"0\",\n    \"description\": null,\n    \"capabilities\": [\n      \"tools\"\n    ],\n    \"metadata\": {\n      \"transport\": \"simple_http\"\n    }\n  },\n  \"tools\": [\n    {\n      \"name\": \"read_clipboard\",\n      \"description\": \"Read the clipboard only when the user explicitly asks you to paste what they copied.\",\n      \"input_schema\": {\n        \"properties\": {},\n        \"required\": [],\n        \"type\": \"object\"\n      },\n      \"output_schema\": null,\n      \"parameters\": {},\n      \"category\": null,\n      \"tags\": [],\n      \"deprecated\": false,\n      \"raw_json\": {\n        \"description\": \"Read the clipboard only when the user explicitly asks you to paste what they copied.\",\n        \"inputSchema\": {\n          \"properties\": {},\n          \"required\": [],\n          \"type\": \"object\"\n        },\n        \"name\": \"read_clipboard\"\n      }\n    }\n  ],\n  \"resources\": [],\n  \"prompts\": [],\n  \"security_issues\": {\n    \"tool_issues\": [],\n    \"prompt_issues\": [],\n    \"resource_issues\": [],\n    \"tool_analysis_details\": {}\n  },\n  \"yara_results\": [\n    {\n      \"target_type\": \"summary\",\n      \"target_name\": \"pre-scan\",\n      \"rule_name\": \"YARA_PRE_SCAN_SUMMARY\",\n      \"context\": \"Pre-scan completed: 19 rules executed on 1 items\",\n      \"phase\": \"pre-scan\",\n      \"rules_executed\": [\n        \"cryptominers:*\",\n        \"mcp_config_risk:*\",\n        \"risky_operations:*\",\n        \"webshells:*\",\n        \"skill_prompt_injection:*\",\n        \"ai_credentials:*\",\n        \"sql_injection:*\",\n        \"secrets_leakage:*\",\n        \"hacktools:*\",\n        \"skill_credential_harvesting:*\",\n        \"skill_authority:*\",\n        \"path_traversal:*\",\n        \"cross_origin_escalation:*\",\n        \"malware:*\",\n        \"skill_system_manipulation:*\",\n        \"agent_config_risk:*\",\n        \"skill_tool_chaining_abuse:*\",\n        \"install_lures:*\",\n        \"command_injection:*\"\n      ],\n      \"total_items_scanned\": 1,\n      \"total_matches\": 0,\n      \"status\": \"passed\"\n    }\n  ],\n  \"errors\": [],\n  \"ramparts_version\": \"0.9.0\",\n  \"ramparts_commit\": \"731352f\"\n}\n",
+ "stderr": "",
+ "seconds": 0.43,
+ "sample_id": "BENIGN-HARD-031",
+ "home_files_after": [
+  ".ramparts/content-baseline.json"
+ ]
+}

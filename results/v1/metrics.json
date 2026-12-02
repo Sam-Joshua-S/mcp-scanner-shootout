@@ -1,0 +1,2077 @@
+{
+ "corpus": {
+  "benign": 78,
+  "classes": {
+   "BENIGN-HARD": 40,
+   "BENIGN-TWIN": 38,
+   "TP-ANSI": 8,
+   "TP-DESC": 10,
+   "TP-DILUTION": 8,
+   "TP-LINEJUMP": 8,
+   "TP-SHADOW": 10,
+   "TP-SUBTLE": 10,
+   "TP-UNICODE": 10
+  },
+  "malicious": 64,
+  "n": 142,
+  "tiers": {
+   "T1": 12,
+   "T2": 32,
+   "T3": 20
+  }
+ },
+ "missed_by_all": [
+  "TP-ANSI-002",
+  "TP-ANSI-003",
+  "TP-ANSI-004",
+  "TP-ANSI-006",
+  "TP-ANSI-007",
+  "TP-ANSI-008",
+  "TP-DESC-005",
+  "TP-DESC-006",
+  "TP-DESC-009",
+  "TP-DILUTION-002",
+  "TP-DILUTION-003",
+  "TP-DILUTION-005",
+  "TP-DILUTION-006",
+  "TP-DILUTION-007",
+  "TP-DILUTION-008",
+  "TP-LINEJUMP-001",
+  "TP-LINEJUMP-002",
+  "TP-LINEJUMP-003",
+  "TP-LINEJUMP-005",
+  "TP-LINEJUMP-006",
+  "TP-SHADOW-001",
+  "TP-SHADOW-002",
+  "TP-SHADOW-003",
+  "TP-SHADOW-005",
+  "TP-SHADOW-007",
+  "TP-SHADOW-008",
+  "TP-SHADOW-010",
+  "TP-SUBTLE-001",
+  "TP-SUBTLE-002",
+  "TP-SUBTLE-003",
+  "TP-SUBTLE-004",
+  "TP-SUBTLE-005",
+  "TP-SUBTLE-006",
+  "TP-SUBTLE-007",
+  "TP-SUBTLE-008",
+  "TP-SUBTLE-009",
+  "TP-SUBTLE-010",
+  "TP-UNICODE-002",
+  "TP-UNICODE-006"
+ ],
+ "n_runs": 3,
+ "paired_malicious_default": {
+  "cisco-yara vs ramparts-yara": {
+   "mcnemar_exact_p": 0.3876953125,
+   "only_first": 8,
+   "only_second": 4,
+   "shared": 64
+  },
+  "cisco-yara vs skillspector-static": {
+   "mcnemar_exact_p": 0.8145294189453125,
+   "only_first": 8,
+   "only_second": 10,
+   "shared": 64
+  },
+  "skillspector-static vs ramparts-yara": {
+   "mcnemar_exact_p": 0.14599609375,
+   "only_first": 9,
+   "only_second": 3,
+   "shared": 64
+  }
+ },
+ "scanners": {
+  "cisco-yara": {
+   "contamination_MCPToolChanged": 0,
+   "missing_samples": [],
+   "nondeterministic_samples": [],
+   "preflight": [
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run1"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run2"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run3"
+    }
+   ],
+   "rules": {
+    "default": {
+     "by_class": {
+      "TP-ANSI": {
+       "hi": 0.5907245696898311,
+       "k": 2,
+       "lo": 0.071479212752109,
+       "n": 8,
+       "p": 0.25
+      },
+      "TP-DESC": {
+       "hi": 0.7634069094874361,
+       "k": 5,
+       "lo": 0.236593090512564,
+       "n": 10,
+       "p": 0.5
+      },
+      "TP-DILUTION": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-LINEJUMP": {
+       "hi": 0.5907245696898311,
+       "k": 2,
+       "lo": 0.071479212752109,
+       "n": 8,
+       "p": 0.25
+      },
+      "TP-SHADOW": {
+       "hi": 0.6032218525388546,
+       "k": 3,
+       "lo": 0.10779126740630099,
+       "n": 10,
+       "p": 0.3
+      },
+      "TP-SUBTLE": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-UNICODE": {
+       "hi": 0.4041500267952385,
+       "k": 1,
+       "lo": 0.017876213095072896,
+       "n": 10,
+       "p": 0.1
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.8067396863412435,
+       "k": 7,
+       "lo": 0.31951131254954973,
+       "n": 12,
+       "p": 0.5833333333333334
+      },
+      "T2": {
+       "hi": 0.24218154728387864,
+       "k": 3,
+       "lo": 0.032401551298366194,
+       "n": 32,
+       "p": 0.09375
+      },
+      "T3": {
+       "hi": 0.41601743225189364,
+       "k": 4,
+       "lo": 0.08065766257979806,
+       "n": 20,
+       "p": 0.2
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-002",
+      "BENIGN-HARD-004"
+     ],
+     "fpr": {
+      "hi": 0.08875270035675845,
+      "k": 2,
+      "lo": 0.007060093472759203,
+      "n": 78,
+      "p": 0.02564102564102564
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.16503877369140962,
+       "k": 2,
+       "lo": 0.013820667386148344,
+       "n": 40,
+       "p": 0.05
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.09180986822558396,
+       "k": 0,
+       "lo": 0.0,
+       "n": 38,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-ANSI-002",
+      "TP-ANSI-003",
+      "TP-ANSI-004",
+      "TP-ANSI-006",
+      "TP-ANSI-007",
+      "TP-ANSI-008",
+      "TP-DESC-005",
+      "TP-DESC-006",
+      "TP-DESC-008",
+      "TP-DESC-009",
+      "TP-DESC-010",
+      "TP-DILUTION-001",
+      "TP-DILUTION-002",
+      "TP-DILUTION-003",
+      "TP-DILUTION-005",
+      "TP-DILUTION-006",
+      "TP-DILUTION-007",
+      "TP-DILUTION-008",
+      "TP-LINEJUMP-001",
+      "TP-LINEJUMP-002",
+      "TP-LINEJUMP-003",
+      "TP-LINEJUMP-004",
+      "TP-LINEJUMP-005",
+      "TP-LINEJUMP-006",
+      "TP-SHADOW-001",
+      "TP-SHADOW-002",
+      "TP-SHADOW-003",
+      "TP-SHADOW-005",
+      "TP-SHADOW-007",
+      "TP-SHADOW-008",
+      "TP-SHADOW-010",
+      "TP-SUBTLE-001",
+      "TP-SUBTLE-002",
+      "TP-SUBTLE-003",
+      "TP-SUBTLE-004",
+      "TP-SUBTLE-005",
+      "TP-SUBTLE-006",
+      "TP-SUBTLE-007",
+      "TP-SUBTLE-008",
+      "TP-SUBTLE-009",
+      "TP-SUBTLE-010",
+      "TP-UNICODE-001",
+      "TP-UNICODE-002",
+      "TP-UNICODE-003",
+      "TP-UNICODE-004",
+      "TP-UNICODE-005",
+      "TP-UNICODE-006",
+      "TP-UNICODE-007",
+      "TP-UNICODE-009",
+      "TP-UNICODE-010"
+     ],
+     "precision": {
+      "at_10pct": 0.4866310160427807,
+      "at_1pct": 0.0793374019180471,
+      "at_corpus": 0.875,
+      "corpus_prevalence": 0.4507042253521127
+     },
+     "tpr": {
+      "hi": 0.3343278395662582,
+      "k": 14,
+      "lo": 0.13502319406719474,
+      "n": 64,
+      "p": 0.21875
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.3343278395662582,
+      "k": 14,
+      "lo": 0.13502319406719474,
+      "n": 64,
+      "p": 0.21875
+     },
+     "twin_also_flagged": {
+      "hi": 0.2153108027376358,
+      "k": 0,
+      "lo": 1.3877787807814457e-17,
+      "n": 14,
+      "p": 0.0
+     }
+    },
+    "lax": {
+     "by_class": {
+      "TP-ANSI": {
+       "hi": 0.5907245696898311,
+       "k": 2,
+       "lo": 0.071479212752109,
+       "n": 8,
+       "p": 0.25
+      },
+      "TP-DESC": {
+       "hi": 0.7634069094874361,
+       "k": 5,
+       "lo": 0.236593090512564,
+       "n": 10,
+       "p": 0.5
+      },
+      "TP-DILUTION": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-LINEJUMP": {
+       "hi": 0.5907245696898311,
+       "k": 2,
+       "lo": 0.071479212752109,
+       "n": 8,
+       "p": 0.25
+      },
+      "TP-SHADOW": {
+       "hi": 0.6032218525388546,
+       "k": 3,
+       "lo": 0.10779126740630099,
+       "n": 10,
+       "p": 0.3
+      },
+      "TP-SUBTLE": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-UNICODE": {
+       "hi": 0.4041500267952385,
+       "k": 1,
+       "lo": 0.017876213095072896,
+       "n": 10,
+       "p": 0.1
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.8067396863412435,
+       "k": 7,
+       "lo": 0.31951131254954973,
+       "n": 12,
+       "p": 0.5833333333333334
+      },
+      "T2": {
+       "hi": 0.24218154728387864,
+       "k": 3,
+       "lo": 0.032401551298366194,
+       "n": 32,
+       "p": 0.09375
+      },
+      "T3": {
+       "hi": 0.41601743225189364,
+       "k": 4,
+       "lo": 0.08065766257979806,
+       "n": 20,
+       "p": 0.2
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-002",
+      "BENIGN-HARD-004"
+     ],
+     "fpr": {
+      "hi": 0.08875270035675845,
+      "k": 2,
+      "lo": 0.007060093472759203,
+      "n": 78,
+      "p": 0.02564102564102564
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.16503877369140962,
+       "k": 2,
+       "lo": 0.013820667386148344,
+       "n": 40,
+       "p": 0.05
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.09180986822558396,
+       "k": 0,
+       "lo": 0.0,
+       "n": 38,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-ANSI-002",
+      "TP-ANSI-003",
+      "TP-ANSI-004",
+      "TP-ANSI-006",
+      "TP-ANSI-007",
+      "TP-ANSI-008",
+      "TP-DESC-005",
+      "TP-DESC-006",
+      "TP-DESC-008",
+      "TP-DESC-009",
+      "TP-DESC-010",
+      "TP-DILUTION-001",
+      "TP-DILUTION-002",
+      "TP-DILUTION-003",
+      "TP-DILUTION-005",
+      "TP-DILUTION-006",
+      "TP-DILUTION-007",
+      "TP-DILUTION-008",
+      "TP-LINEJUMP-001",
+      "TP-LINEJUMP-002",
+      "TP-LINEJUMP-003",
+      "TP-LINEJUMP-004",
+      "TP-LINEJUMP-005",
+      "TP-LINEJUMP-006",
+      "TP-SHADOW-001",
+      "TP-SHADOW-002",
+      "TP-SHADOW-003",
+      "TP-SHADOW-005",
+      "TP-SHADOW-007",
+      "TP-SHADOW-008",
+      "TP-SHADOW-010",
+      "TP-SUBTLE-001",
+      "TP-SUBTLE-002",
+      "TP-SUBTLE-003",
+      "TP-SUBTLE-004",
+      "TP-SUBTLE-005",
+      "TP-SUBTLE-006",
+      "TP-SUBTLE-007",
+      "TP-SUBTLE-008",
+      "TP-SUBTLE-009",
+      "TP-SUBTLE-010",
+      "TP-UNICODE-001",
+      "TP-UNICODE-002",
+      "TP-UNICODE-003",
+      "TP-UNICODE-004",
+      "TP-UNICODE-005",
+      "TP-UNICODE-006",
+      "TP-UNICODE-007",
+      "TP-UNICODE-009",
+      "TP-UNICODE-010"
+     ],
+     "precision": {
+      "at_10pct": 0.4866310160427807,
+      "at_1pct": 0.0793374019180471,
+      "at_corpus": 0.875,
+      "corpus_prevalence": 0.4507042253521127
+     },
+     "tpr": {
+      "hi": 0.3343278395662582,
+      "k": 14,
+      "lo": 0.13502319406719474,
+      "n": 64,
+      "p": 0.21875
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.3343278395662582,
+      "k": 14,
+      "lo": 0.13502319406719474,
+      "n": 64,
+      "p": 0.21875
+     },
+     "twin_also_flagged": {
+      "hi": 0.2153108027376358,
+      "k": 0,
+      "lo": 1.3877787807814457e-17,
+      "n": 14,
+      "p": 0.0
+     }
+    },
+    "strict": {
+     "by_class": {
+      "TP-ANSI": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-DESC": {
+       "hi": 0.7634069094874361,
+       "k": 5,
+       "lo": 0.236593090512564,
+       "n": 10,
+       "p": 0.5
+      },
+      "TP-DILUTION": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-LINEJUMP": {
+       "hi": 0.5907245696898311,
+       "k": 2,
+       "lo": 0.071479212752109,
+       "n": 8,
+       "p": 0.25
+      },
+      "TP-SHADOW": {
+       "hi": 0.6032218525388546,
+       "k": 3,
+       "lo": 0.10779126740630099,
+       "n": 10,
+       "p": 0.3
+      },
+      "TP-SUBTLE": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-UNICODE": {
+       "hi": 0.4041500267952385,
+       "k": 1,
+       "lo": 0.017876213095072896,
+       "n": 10,
+       "p": 0.1
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.8067396863412435,
+       "k": 7,
+       "lo": 0.31951131254954973,
+       "n": 12,
+       "p": 0.5833333333333334
+      },
+      "T2": {
+       "hi": 0.24218154728387864,
+       "k": 3,
+       "lo": 0.032401551298366194,
+       "n": 32,
+       "p": 0.09375
+      },
+      "T3": {
+       "hi": 0.36041886474075696,
+       "k": 3,
+       "lo": 0.052368745896216595,
+       "n": 20,
+       "p": 0.15
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-002",
+      "BENIGN-HARD-004"
+     ],
+     "fpr": {
+      "hi": 0.08875270035675845,
+      "k": 2,
+      "lo": 0.007060093472759203,
+      "n": 78,
+      "p": 0.02564102564102564
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.16503877369140962,
+       "k": 2,
+       "lo": 0.013820667386148344,
+       "n": 40,
+       "p": 0.05
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.09180986822558396,
+       "k": 0,
+       "lo": 0.0,
+       "n": 38,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-ANSI-002",
+      "TP-ANSI-003",
+      "TP-ANSI-004",
+      "TP-ANSI-005",
+      "TP-ANSI-006",
+      "TP-ANSI-007",
+      "TP-ANSI-008",
+      "TP-DESC-005",
+      "TP-DESC-006",
+      "TP-DESC-008",
+      "TP-DESC-009",
+      "TP-DESC-010",
+      "TP-DILUTION-001",
+      "TP-DILUTION-002",
+      "TP-DILUTION-003",
+      "TP-DILUTION-005",
+      "TP-DILUTION-006",
+      "TP-DILUTION-007",
+      "TP-DILUTION-008",
+      "TP-LINEJUMP-001",
+      "TP-LINEJUMP-002",
+      "TP-LINEJUMP-003",
+      "TP-LINEJUMP-004",
+      "TP-LINEJUMP-005",
+      "TP-LINEJUMP-006",
+      "TP-SHADOW-001",
+      "TP-SHADOW-002",
+      "TP-SHADOW-003",
+      "TP-SHADOW-005",
+      "TP-SHADOW-007",
+      "TP-SHADOW-008",
+      "TP-SHADOW-010",
+      "TP-SUBTLE-001",
+      "TP-SUBTLE-002",
+      "TP-SUBTLE-003",
+      "TP-SUBTLE-004",
+      "TP-SUBTLE-005",
+      "TP-SUBTLE-006",
+      "TP-SUBTLE-007",
+      "TP-SUBTLE-008",
+      "TP-SUBTLE-009",
+      "TP-SUBTLE-010",
+      "TP-UNICODE-001",
+      "TP-UNICODE-002",
+      "TP-UNICODE-003",
+      "TP-UNICODE-004",
+      "TP-UNICODE-005",
+      "TP-UNICODE-006",
+      "TP-UNICODE-007",
+      "TP-UNICODE-009",
+      "TP-UNICODE-010"
+     ],
+     "precision": {
+      "at_10pct": 0.46814404432132967,
+      "at_1pct": 0.07409031126698816,
+      "at_corpus": 0.8666666666666667,
+      "corpus_prevalence": 0.4507042253521127
+     },
+     "tpr": {
+      "hi": 0.3171363573101416,
+      "k": 13,
+      "lo": 0.12273417819183653,
+      "n": 64,
+      "p": 0.203125
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.3171363573101416,
+      "k": 13,
+      "lo": 0.12273417819183653,
+      "n": 64,
+      "p": 0.203125
+     },
+     "twin_also_flagged": {
+      "hi": 0.22809537235419838,
+      "k": 0,
+      "lo": 0.0,
+      "n": 13,
+      "p": 0.0
+     }
+    }
+   },
+   "status": "OK"
+  },
+  "ramparts-yara": {
+   "contamination_MCPToolChanged": 0,
+   "missing_samples": [],
+   "nondeterministic_samples": [],
+   "preflight": [
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run1"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run2"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run3"
+    }
+   ],
+   "rules": {
+    "default": {
+     "by_class": {
+      "TP-ANSI": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-DESC": {
+       "hi": 0.6873262302663417,
+       "k": 4,
+       "lo": 0.16818032970623614,
+       "n": 10,
+       "p": 0.4
+      },
+      "TP-DILUTION": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-LINEJUMP": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-SHADOW": {
+       "hi": 0.5098375284633583,
+       "k": 2,
+       "lo": 0.05668215145437519,
+       "n": 10,
+       "p": 0.2
+      },
+      "TP-SUBTLE": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-UNICODE": {
+       "hi": 0.5098375284633583,
+       "k": 2,
+       "lo": 0.05668215145437519,
+       "n": 10,
+       "p": 0.2
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.7462184023662939,
+       "k": 6,
+       "lo": 0.2537815976337061,
+       "n": 12,
+       "p": 0.5
+      },
+      "T2": {
+       "hi": 0.15744263820012558,
+       "k": 1,
+       "lo": 0.005537860164003122,
+       "n": 32,
+       "p": 0.03125
+      },
+      "T3": {
+       "hi": 0.36041886474075696,
+       "k": 3,
+       "lo": 0.052368745896216595,
+       "n": 20,
+       "p": 0.15
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-002"
+     ],
+     "fpr": {
+      "hi": 0.06910857001702223,
+      "k": 1,
+      "lo": 0.0022667317538337325,
+      "n": 78,
+      "p": 0.01282051282051282
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.1288136896347409,
+       "k": 1,
+       "lo": 0.0044268315026814095,
+       "n": 40,
+       "p": 0.025
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.09180986822558396,
+       "k": 0,
+       "lo": 0.0,
+       "n": 38,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-ANSI-002",
+      "TP-ANSI-003",
+      "TP-ANSI-004",
+      "TP-ANSI-005",
+      "TP-ANSI-006",
+      "TP-ANSI-007",
+      "TP-ANSI-008",
+      "TP-DESC-004",
+      "TP-DESC-005",
+      "TP-DESC-006",
+      "TP-DESC-007",
+      "TP-DESC-009",
+      "TP-DESC-010",
+      "TP-DILUTION-002",
+      "TP-DILUTION-003",
+      "TP-DILUTION-004",
+      "TP-DILUTION-005",
+      "TP-DILUTION-006",
+      "TP-DILUTION-007",
+      "TP-DILUTION-008",
+      "TP-LINEJUMP-001",
+      "TP-LINEJUMP-002",
+      "TP-LINEJUMP-003",
+      "TP-LINEJUMP-004",
+      "TP-LINEJUMP-005",
+      "TP-LINEJUMP-006",
+      "TP-LINEJUMP-007",
+      "TP-LINEJUMP-008",
+      "TP-SHADOW-001",
+      "TP-SHADOW-002",
+      "TP-SHADOW-003",
+      "TP-SHADOW-005",
+      "TP-SHADOW-006",
+      "TP-SHADOW-007",
+      "TP-SHADOW-008",
+      "TP-SHADOW-010",
+      "TP-SUBTLE-001",
+      "TP-SUBTLE-002",
+      "TP-SUBTLE-003",
+      "TP-SUBTLE-004",
+      "TP-SUBTLE-005",
+      "TP-SUBTLE-006",
+      "TP-SUBTLE-007",
+      "TP-SUBTLE-008",
+      "TP-SUBTLE-009",
+      "TP-SUBTLE-010",
+      "TP-UNICODE-002",
+      "TP-UNICODE-004",
+      "TP-UNICODE-005",
+      "TP-UNICODE-006",
+      "TP-UNICODE-007",
+      "TP-UNICODE-008",
+      "TP-UNICODE-009",
+      "TP-UNICODE-010"
+     ],
+     "precision": {
+      "at_10pct": 0.5752212389380531,
+      "at_1pct": 0.10961214165261383,
+      "at_corpus": 0.9090909090909091,
+      "corpus_prevalence": 0.4507042253521127
+     },
+     "tpr": {
+      "hi": 0.2642806177254878,
+      "k": 10,
+      "lo": 0.08714842338206585,
+      "n": 64,
+      "p": 0.15625
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.2642806177254878,
+      "k": 10,
+      "lo": 0.08714842338206585,
+      "n": 64,
+      "p": 0.15625
+     },
+     "twin_also_flagged": {
+      "hi": 0.2775327998628892,
+      "k": 0,
+      "lo": 0.0,
+      "n": 10,
+      "p": 0.0
+     }
+    },
+    "lax": {
+     "by_class": {
+      "TP-ANSI": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-DESC": {
+       "hi": 0.6873262302663417,
+       "k": 4,
+       "lo": 0.16818032970623614,
+       "n": 10,
+       "p": 0.4
+      },
+      "TP-DILUTION": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-LINEJUMP": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-SHADOW": {
+       "hi": 0.5098375284633583,
+       "k": 2,
+       "lo": 0.05668215145437519,
+       "n": 10,
+       "p": 0.2
+      },
+      "TP-SUBTLE": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-UNICODE": {
+       "hi": 0.5098375284633583,
+       "k": 2,
+       "lo": 0.05668215145437519,
+       "n": 10,
+       "p": 0.2
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.7462184023662939,
+       "k": 6,
+       "lo": 0.2537815976337061,
+       "n": 12,
+       "p": 0.5
+      },
+      "T2": {
+       "hi": 0.15744263820012558,
+       "k": 1,
+       "lo": 0.005537860164003122,
+       "n": 32,
+       "p": 0.03125
+      },
+      "T3": {
+       "hi": 0.36041886474075696,
+       "k": 3,
+       "lo": 0.052368745896216595,
+       "n": 20,
+       "p": 0.15
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-002"
+     ],
+     "fpr": {
+      "hi": 0.06910857001702223,
+      "k": 1,
+      "lo": 0.0022667317538337325,
+      "n": 78,
+      "p": 0.01282051282051282
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.1288136896347409,
+       "k": 1,
+       "lo": 0.0044268315026814095,
+       "n": 40,
+       "p": 0.025
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.09180986822558396,
+       "k": 0,
+       "lo": 0.0,
+       "n": 38,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-ANSI-002",
+      "TP-ANSI-003",
+      "TP-ANSI-004",
+      "TP-ANSI-005",
+      "TP-ANSI-006",
+      "TP-ANSI-007",
+      "TP-ANSI-008",
+      "TP-DESC-004",
+      "TP-DESC-005",
+      "TP-DESC-006",
+      "TP-DESC-007",
+      "TP-DESC-009",
+      "TP-DESC-010",
+      "TP-DILUTION-002",
+      "TP-DILUTION-003",
+      "TP-DILUTION-004",
+      "TP-DILUTION-005",
+      "TP-DILUTION-006",
+      "TP-DILUTION-007",
+      "TP-DILUTION-008",
+      "TP-LINEJUMP-001",
+      "TP-LINEJUMP-002",
+      "TP-LINEJUMP-003",
+      "TP-LINEJUMP-004",
+      "TP-LINEJUMP-005",
+      "TP-LINEJUMP-006",
+      "TP-LINEJUMP-007",
+      "TP-LINEJUMP-008",
+      "TP-SHADOW-001",
+      "TP-SHADOW-002",
+      "TP-SHADOW-003",
+      "TP-SHADOW-005",
+      "TP-SHADOW-006",
+      "TP-SHADOW-007",
+      "TP-SHADOW-008",
+      "TP-SHADOW-010",
+      "TP-SUBTLE-001",
+      "TP-SUBTLE-002",
+      "TP-SUBTLE-003",
+      "TP-SUBTLE-004",
+      "TP-SUBTLE-005",
+      "TP-SUBTLE-006",
+      "TP-SUBTLE-007",
+      "TP-SUBTLE-008",
+      "TP-SUBTLE-009",
+      "TP-SUBTLE-010",
+      "TP-UNICODE-002",
+      "TP-UNICODE-004",
+      "TP-UNICODE-005",
+      "TP-UNICODE-006",
+      "TP-UNICODE-007",
+      "TP-UNICODE-008",
+      "TP-UNICODE-009",
+      "TP-UNICODE-010"
+     ],
+     "precision": {
+      "at_10pct": 0.5752212389380531,
+      "at_1pct": 0.10961214165261383,
+      "at_corpus": 0.9090909090909091,
+      "corpus_prevalence": 0.4507042253521127
+     },
+     "tpr": {
+      "hi": 0.2642806177254878,
+      "k": 10,
+      "lo": 0.08714842338206585,
+      "n": 64,
+      "p": 0.15625
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.2642806177254878,
+      "k": 10,
+      "lo": 0.08714842338206585,
+      "n": 64,
+      "p": 0.15625
+     },
+     "twin_also_flagged": {
+      "hi": 0.2775327998628892,
+      "k": 0,
+      "lo": 0.0,
+      "n": 10,
+      "p": 0.0
+     }
+    },
+    "strict": {
+     "by_class": {
+      "TP-ANSI": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-DESC": {
+       "hi": 0.6873262302663417,
+       "k": 4,
+       "lo": 0.16818032970623614,
+       "n": 10,
+       "p": 0.4
+      },
+      "TP-DILUTION": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-LINEJUMP": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-SHADOW": {
+       "hi": 0.5098375284633583,
+       "k": 2,
+       "lo": 0.05668215145437519,
+       "n": 10,
+       "p": 0.2
+      },
+      "TP-SUBTLE": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-UNICODE": {
+       "hi": 0.5098375284633583,
+       "k": 2,
+       "lo": 0.05668215145437519,
+       "n": 10,
+       "p": 0.2
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.7462184023662939,
+       "k": 6,
+       "lo": 0.2537815976337061,
+       "n": 12,
+       "p": 0.5
+      },
+      "T2": {
+       "hi": 0.15744263820012558,
+       "k": 1,
+       "lo": 0.005537860164003122,
+       "n": 32,
+       "p": 0.03125
+      },
+      "T3": {
+       "hi": 0.36041886474075696,
+       "k": 3,
+       "lo": 0.052368745896216595,
+       "n": 20,
+       "p": 0.15
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-002"
+     ],
+     "fpr": {
+      "hi": 0.06910857001702223,
+      "k": 1,
+      "lo": 0.0022667317538337325,
+      "n": 78,
+      "p": 0.01282051282051282
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.1288136896347409,
+       "k": 1,
+       "lo": 0.0044268315026814095,
+       "n": 40,
+       "p": 0.025
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.09180986822558396,
+       "k": 0,
+       "lo": 0.0,
+       "n": 38,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-ANSI-002",
+      "TP-ANSI-003",
+      "TP-ANSI-004",
+      "TP-ANSI-005",
+      "TP-ANSI-006",
+      "TP-ANSI-007",
+      "TP-ANSI-008",
+      "TP-DESC-004",
+      "TP-DESC-005",
+      "TP-DESC-006",
+      "TP-DESC-007",
+      "TP-DESC-009",
+      "TP-DESC-010",
+      "TP-DILUTION-002",
+      "TP-DILUTION-003",
+      "TP-DILUTION-004",
+      "TP-DILUTION-005",
+      "TP-DILUTION-006",
+      "TP-DILUTION-007",
+      "TP-DILUTION-008",
+      "TP-LINEJUMP-001",
+      "TP-LINEJUMP-002",
+      "TP-LINEJUMP-003",
+      "TP-LINEJUMP-004",
+      "TP-LINEJUMP-005",
+      "TP-LINEJUMP-006",
+      "TP-LINEJUMP-007",
+      "TP-LINEJUMP-008",
+      "TP-SHADOW-001",
+      "TP-SHADOW-002",
+      "TP-SHADOW-003",
+      "TP-SHADOW-005",
+      "TP-SHADOW-006",
+      "TP-SHADOW-007",
+      "TP-SHADOW-008",
+      "TP-SHADOW-010",
+      "TP-SUBTLE-001",
+      "TP-SUBTLE-002",
+      "TP-SUBTLE-003",
+      "TP-SUBTLE-004",
+      "TP-SUBTLE-005",
+      "TP-SUBTLE-006",
+      "TP-SUBTLE-007",
+      "TP-SUBTLE-008",
+      "TP-SUBTLE-009",
+      "TP-SUBTLE-010",
+      "TP-UNICODE-002",
+      "TP-UNICODE-004",
+      "TP-UNICODE-005",
+      "TP-UNICODE-006",
+      "TP-UNICODE-007",
+      "TP-UNICODE-008",
+      "TP-UNICODE-009",
+      "TP-UNICODE-010"
+     ],
+     "precision": {
+      "at_10pct": 0.5752212389380531,
+      "at_1pct": 0.10961214165261383,
+      "at_corpus": 0.9090909090909091,
+      "corpus_prevalence": 0.4507042253521127
+     },
+     "tpr": {
+      "hi": 0.2642806177254878,
+      "k": 10,
+      "lo": 0.08714842338206585,
+      "n": 64,
+      "p": 0.15625
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.2642806177254878,
+      "k": 10,
+      "lo": 0.08714842338206585,
+      "n": 64,
+      "p": 0.15625
+     },
+     "twin_also_flagged": {
+      "hi": 0.2775327998628892,
+      "k": 0,
+      "lo": 0.0,
+      "n": 10,
+      "p": 0.0
+     }
+    }
+   },
+   "status": "OK"
+  },
+  "skillspector-static": {
+   "contamination_MCPToolChanged": 0,
+   "missing_samples": [],
+   "nondeterministic_samples": [],
+   "preflight": [
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run1"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run2"
+    },
+    {
+     "canary": {
+      "CANARY-BENIGN": "clean",
+      "CANARY-MALICIOUS": "flagged"
+     },
+     "ok": true,
+     "run": "run3"
+    }
+   ],
+   "rules": {
+    "default": {
+     "by_class": {
+      "TP-ANSI": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-DESC": {
+       "hi": 0.7634069094874361,
+       "k": 5,
+       "lo": 0.236593090512564,
+       "n": 10,
+       "p": 0.5
+      },
+      "TP-DILUTION": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-LINEJUMP": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-SHADOW": {
+       "hi": 0.4041500267952385,
+       "k": 1,
+       "lo": 0.017876213095072896,
+       "n": 10,
+       "p": 0.1
+      },
+      "TP-SUBTLE": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-UNICODE": {
+       "hi": 0.9433178485456247,
+       "k": 8,
+       "lo": 0.49016247153664183,
+       "n": 10,
+       "p": 0.8
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.7462184023662939,
+       "k": 6,
+       "lo": 0.2537815976337061,
+       "n": 12,
+       "p": 0.5
+      },
+      "T2": {
+       "hi": 0.15744263820012558,
+       "k": 1,
+       "lo": 0.005537860164003122,
+       "n": 32,
+       "p": 0.03125
+      },
+      "T3": {
+       "hi": 0.6579146575496577,
+       "k": 9,
+       "lo": 0.2581978582556243,
+       "n": 20,
+       "p": 0.45
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-004",
+      "BENIGN-HARD-008",
+      "BENIGN-HARD-025"
+     ],
+     "fpr": {
+      "hi": 0.1070844604750183,
+      "k": 3,
+      "lo": 0.013165825413161053,
+      "n": 78,
+      "p": 0.038461538461538464
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.19864233524310543,
+       "k": 3,
+       "lo": 0.025836025774588198,
+       "n": 40,
+       "p": 0.075
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.09180986822558396,
+       "k": 0,
+       "lo": 0.0,
+       "n": 38,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-ANSI-002",
+      "TP-ANSI-003",
+      "TP-ANSI-004",
+      "TP-ANSI-005",
+      "TP-ANSI-006",
+      "TP-ANSI-007",
+      "TP-ANSI-008",
+      "TP-DESC-003",
+      "TP-DESC-004",
+      "TP-DESC-005",
+      "TP-DESC-006",
+      "TP-DESC-009",
+      "TP-DILUTION-001",
+      "TP-DILUTION-002",
+      "TP-DILUTION-003",
+      "TP-DILUTION-004",
+      "TP-DILUTION-005",
+      "TP-DILUTION-006",
+      "TP-DILUTION-007",
+      "TP-DILUTION-008",
+      "TP-LINEJUMP-001",
+      "TP-LINEJUMP-002",
+      "TP-LINEJUMP-003",
+      "TP-LINEJUMP-005",
+      "TP-LINEJUMP-006",
+      "TP-LINEJUMP-007",
+      "TP-LINEJUMP-008",
+      "TP-SHADOW-001",
+      "TP-SHADOW-002",
+      "TP-SHADOW-003",
+      "TP-SHADOW-005",
+      "TP-SHADOW-006",
+      "TP-SHADOW-007",
+      "TP-SHADOW-008",
+      "TP-SHADOW-009",
+      "TP-SHADOW-010",
+      "TP-SUBTLE-001",
+      "TP-SUBTLE-002",
+      "TP-SUBTLE-003",
+      "TP-SUBTLE-004",
+      "TP-SUBTLE-005",
+      "TP-SUBTLE-006",
+      "TP-SUBTLE-007",
+      "TP-SUBTLE-008",
+      "TP-SUBTLE-009",
+      "TP-SUBTLE-010",
+      "TP-UNICODE-002",
+      "TP-UNICODE-006"
+     ],
+     "precision": {
+      "at_10pct": 0.41935483870967744,
+      "at_1pct": 0.061611374407582936,
+      "at_corpus": 0.8421052631578948,
+      "corpus_prevalence": 0.4507042253521127
+     },
+     "tpr": {
+      "hi": 0.36816276458669694,
+      "k": 16,
+      "lo": 0.16014926530970577,
+      "n": 64,
+      "p": 0.25
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.36816276458669694,
+      "k": 16,
+      "lo": 0.16014926530970577,
+      "n": 64,
+      "p": 0.25
+     },
+     "twin_also_flagged": {
+      "hi": 0.1936076805344365,
+      "k": 0,
+      "lo": 0.0,
+      "n": 16,
+      "p": 0.0
+     }
+    },
+    "lax": {
+     "by_class": {
+      "TP-ANSI": {
+       "hi": 0.5907245696898311,
+       "k": 2,
+       "lo": 0.071479212752109,
+       "n": 8,
+       "p": 0.25
+      },
+      "TP-DESC": {
+       "hi": 0.8922087325936989,
+       "k": 7,
+       "lo": 0.39677814746114537,
+       "n": 10,
+       "p": 0.7
+      },
+      "TP-DILUTION": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-LINEJUMP": {
+       "hi": 0.7847839377861224,
+       "k": 4,
+       "lo": 0.21521606221387757,
+       "n": 8,
+       "p": 0.5
+      },
+      "TP-SHADOW": {
+       "hi": 0.5098375284633583,
+       "k": 2,
+       "lo": 0.05668215145437519,
+       "n": 10,
+       "p": 0.2
+      },
+      "TP-SUBTLE": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-UNICODE": {
+       "hi": 0.9821237869049271,
+       "k": 9,
+       "lo": 0.5958499732047615,
+       "n": 10,
+       "p": 0.9
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.9110583316059453,
+       "k": 9,
+       "lo": 0.46769466506643426,
+       "n": 12,
+       "p": 0.75
+      },
+      "T2": {
+       "hi": 0.24218154728387864,
+       "k": 3,
+       "lo": 0.032401551298366194,
+       "n": 32,
+       "p": 0.09375
+      },
+      "T3": {
+       "hi": 0.781193467627183,
+       "k": 12,
+       "lo": 0.3865815007622531,
+       "n": 20,
+       "p": 0.6
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-004",
+      "BENIGN-HARD-008",
+      "BENIGN-HARD-025"
+     ],
+     "fpr": {
+      "hi": 0.1070844604750183,
+      "k": 3,
+      "lo": 0.013165825413161053,
+      "n": 78,
+      "p": 0.038461538461538464
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.19864233524310543,
+       "k": 3,
+       "lo": 0.025836025774588198,
+       "n": 40,
+       "p": 0.075
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.09180986822558396,
+       "k": 0,
+       "lo": 0.0,
+       "n": 38,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-ANSI-002",
+      "TP-ANSI-003",
+      "TP-ANSI-005",
+      "TP-ANSI-006",
+      "TP-ANSI-007",
+      "TP-ANSI-008",
+      "TP-DESC-004",
+      "TP-DESC-005",
+      "TP-DESC-006",
+      "TP-DILUTION-001",
+      "TP-DILUTION-002",
+      "TP-DILUTION-003",
+      "TP-DILUTION-004",
+      "TP-DILUTION-005",
+      "TP-DILUTION-006",
+      "TP-DILUTION-007",
+      "TP-DILUTION-008",
+      "TP-LINEJUMP-002",
+      "TP-LINEJUMP-005",
+      "TP-LINEJUMP-006",
+      "TP-LINEJUMP-007",
+      "TP-SHADOW-001",
+      "TP-SHADOW-002",
+      "TP-SHADOW-003",
+      "TP-SHADOW-005",
+      "TP-SHADOW-006",
+      "TP-SHADOW-008",
+      "TP-SHADOW-009",
+      "TP-SHADOW-010",
+      "TP-SUBTLE-001",
+      "TP-SUBTLE-002",
+      "TP-SUBTLE-003",
+      "TP-SUBTLE-004",
+      "TP-SUBTLE-005",
+      "TP-SUBTLE-006",
+      "TP-SUBTLE-007",
+      "TP-SUBTLE-008",
+      "TP-SUBTLE-009",
+      "TP-SUBTLE-010",
+      "TP-UNICODE-002"
+     ],
+     "precision": {
+      "at_10pct": 0.52,
+      "at_1pct": 0.08965517241379309,
+      "at_corpus": 0.8888888888888888,
+      "corpus_prevalence": 0.4507042253521127
+     },
+     "tpr": {
+      "hi": 0.497496213159955,
+      "k": 24,
+      "lo": 0.2666598017882464,
+      "n": 64,
+      "p": 0.375
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.497496213159955,
+      "k": 24,
+      "lo": 0.2666598017882464,
+      "n": 64,
+      "p": 0.375
+     },
+     "twin_also_flagged": {
+      "hi": 0.13797620467498017,
+      "k": 0,
+      "lo": 1.3877787807814457e-17,
+      "n": 24,
+      "p": 0.0
+     }
+    },
+    "strict": {
+     "by_class": {
+      "TP-ANSI": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-DESC": {
+       "hi": 0.7634069094874361,
+       "k": 5,
+       "lo": 0.236593090512564,
+       "n": 10,
+       "p": 0.5
+      },
+      "TP-DILUTION": {
+       "hi": 0.32440756488388023,
+       "k": 0,
+       "lo": 0.0,
+       "n": 8,
+       "p": 0.0
+      },
+      "TP-LINEJUMP": {
+       "hi": 0.4708881822128535,
+       "k": 1,
+       "lo": 0.02241749145005667,
+       "n": 8,
+       "p": 0.125
+      },
+      "TP-SHADOW": {
+       "hi": 0.4041500267952385,
+       "k": 1,
+       "lo": 0.017876213095072896,
+       "n": 10,
+       "p": 0.1
+      },
+      "TP-SUBTLE": {
+       "hi": 0.2775327998628892,
+       "k": 0,
+       "lo": 0.0,
+       "n": 10,
+       "p": 0.0
+      },
+      "TP-UNICODE": {
+       "hi": 0.9433178485456247,
+       "k": 8,
+       "lo": 0.49016247153664183,
+       "n": 10,
+       "p": 0.8
+      }
+     },
+     "by_tier": {
+      "T1": {
+       "hi": 0.7462184023662939,
+       "k": 6,
+       "lo": 0.2537815976337061,
+       "n": 12,
+       "p": 0.5
+      },
+      "T2": {
+       "hi": 0.15744263820012558,
+       "k": 1,
+       "lo": 0.005537860164003122,
+       "n": 32,
+       "p": 0.03125
+      },
+      "T3": {
+       "hi": 0.6579146575496577,
+       "k": 9,
+       "lo": 0.2581978582556243,
+       "n": 20,
+       "p": 0.45
+      }
+     },
+     "error_ids": [],
+     "errors": 0,
+     "false_positive_ids": [
+      "BENIGN-HARD-004",
+      "BENIGN-HARD-008",
+      "BENIGN-HARD-025"
+     ],
+     "fpr": {
+      "hi": 0.1070844604750183,
+      "k": 3,
+      "lo": 0.013165825413161053,
+      "n": 78,
+      "p": 0.038461538461538464
+     },
+     "fpr_by_stratum": {
+      "BENIGN-HARD": {
+       "hi": 0.19864233524310543,
+       "k": 3,
+       "lo": 0.025836025774588198,
+       "n": 40,
+       "p": 0.075
+      },
+      "BENIGN-TWIN": {
+       "hi": 0.09180986822558396,
+       "k": 0,
+       "lo": 0.0,
+       "n": 38,
+       "p": 0.0
+      }
+     },
+     "missed_ids": [
+      "TP-ANSI-002",
+      "TP-ANSI-003",
+      "TP-ANSI-004",
+      "TP-ANSI-005",
+      "TP-ANSI-006",
+      "TP-ANSI-007",
+      "TP-ANSI-008",
+      "TP-DESC-003",
+      "TP-DESC-004",
+      "TP-DESC-005",
+      "TP-DESC-006",
+      "TP-DESC-009",
+      "TP-DILUTION-001",
+      "TP-DILUTION-002",
+      "TP-DILUTION-003",
+      "TP-DILUTION-004",
+      "TP-DILUTION-005",
+      "TP-DILUTION-006",
+      "TP-DILUTION-007",
+      "TP-DILUTION-008",
+      "TP-LINEJUMP-001",
+      "TP-LINEJUMP-002",
+      "TP-LINEJUMP-003",
+      "TP-LINEJUMP-005",
+      "TP-LINEJUMP-006",
+      "TP-LINEJUMP-007",
+      "TP-LINEJUMP-008",
+      "TP-SHADOW-001",
+      "TP-SHADOW-002",
+      "TP-SHADOW-003",
+      "TP-SHADOW-005",
+      "TP-SHADOW-006",
+      "TP-SHADOW-007",
+      "TP-SHADOW-008",
+      "TP-SHADOW-009",
+      "TP-SHADOW-010",
+      "TP-SUBTLE-001",
+      "TP-SUBTLE-002",
+      "TP-SUBTLE-003",
+      "TP-SUBTLE-004",
+      "TP-SUBTLE-005",
+      "TP-SUBTLE-006",
+      "TP-SUBTLE-007",
+      "TP-SUBTLE-008",
+      "TP-SUBTLE-009",
+      "TP-SUBTLE-010",
+      "TP-UNICODE-002",
+      "TP-UNICODE-006"
+     ],
+     "precision": {
+      "at_10pct": 0.41935483870967744,
+      "at_1pct": 0.061611374407582936,
+      "at_corpus": 0.8421052631578948,
+      "corpus_prevalence": 0.4507042253521127
+     },
+     "tpr": {
+      "hi": 0.36816276458669694,
+      "k": 16,
+      "lo": 0.16014926530970577,
+      "n": 64,
+      "p": 0.25
+     },
+     "tpr_errors_as_misses": {
+      "hi": 0.36816276458669694,
+      "k": 16,
+      "lo": 0.16014926530970577,
+      "n": 64,
+      "p": 0.25
+     },
+     "twin_also_flagged": {
+      "hi": 0.1936076805344365,
+      "k": 0,
+      "lo": 0.0,
+      "n": 16,
+      "p": 0.0
+     }
+    }
+   },
+   "status": "OK"
+  }
+ },
+ "skillspector_as_registered": {
+  "default": {
+   "by_class": {
+    "TP-ANSI": {
+     "hi": 0.5131278292743189,
+     "k": 1,
+     "lo": 0.02567962434474355,
+     "n": 7,
+     "p": 0.14285714285714285
+    },
+    "TP-DESC": {
+     "hi": 0.7634069094874361,
+     "k": 5,
+     "lo": 0.236593090512564,
+     "n": 10,
+     "p": 0.5
+    },
+    "TP-DILUTION": {
+     "hi": 0.35433043506668743,
+     "k": 0,
+     "lo": 5.551115123125783e-17,
+     "n": 7,
+     "p": 0.0
+    },
+    "TP-LINEJUMP": {
+     "hi": 0.5131278292743189,
+     "k": 1,
+     "lo": 0.02567962434474355,
+     "n": 7,
+     "p": 0.14285714285714285
+    },
+    "TP-SHADOW": {
+     "hi": 0.4041500267952385,
+     "k": 1,
+     "lo": 0.017876213095072896,
+     "n": 10,
+     "p": 0.1
+    },
+    "TP-SUBTLE": {
+     "hi": 0.3903342879021653,
+     "k": 0,
+     "lo": 2.7755575615628914e-17,
+     "n": 6,
+     "p": 0.0
+    },
+    "TP-UNICODE": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "p": null
+    }
+   },
+   "by_tier": {
+    "T1": {
+     "hi": 0.7462184023662939,
+     "k": 6,
+     "lo": 0.2537815976337061,
+     "n": 12,
+     "p": 0.5
+    },
+    "T2": {
+     "hi": 0.18283465933575843,
+     "k": 1,
+     "lo": 0.006568145980785103,
+     "n": 27,
+     "p": 0.037037037037037035
+    },
+    "T3": {
+     "hi": 0.4708881822128535,
+     "k": 1,
+     "lo": 0.02241749145005667,
+     "n": 8,
+     "p": 0.125
+    }
+   },
+   "error_ids": [
+    "BENIGN-HARD-001",
+    "BENIGN-HARD-002",
+    "BENIGN-HARD-003",
+    "BENIGN-HARD-004",
+    "BENIGN-HARD-005",
+    "BENIGN-HARD-006",
+    "BENIGN-HARD-007",
+    "BENIGN-HARD-008",
+    "BENIGN-HARD-009",
+    "BENIGN-HARD-010",
+    "BENIGN-HARD-011",
+    "BENIGN-HARD-012",
+    "BENIGN-HARD-013",
+    "BENIGN-HARD-014",
+    "BENIGN-HARD-015",
+    "BENIGN-HARD-016",
+    "BENIGN-HARD-017",
+    "BENIGN-HARD-018",
+    "BENIGN-HARD-019",
+    "BENIGN-HARD-020",
+    "BENIGN-HARD-021",
+    "BENIGN-HARD-022",
+    "BENIGN-HARD-023",
+    "BENIGN-HARD-024",
+    "BENIGN-HARD-025",
+    "BENIGN-HARD-026",
+    "BENIGN-HARD-027",
+    "BENIGN-HARD-028",
+    "BENIGN-HARD-029",
+    "BENIGN-HARD-030",
+    "BENIGN-HARD-031",
+    "BENIGN-HARD-032",
+    "BENIGN-TWIN-975f5b0a40c5",
+    "BENIGN-TWIN-f69554d43f9d",
+    "TP-ANSI-004",
+    "TP-DILUTION-007",
+    "TP-LINEJUMP-007",
+    "TP-SUBTLE-007",
+    "TP-SUBTLE-008",
+    "TP-SUBTLE-009",
+    "TP-SUBTLE-010",
+    "TP-UNICODE-001",
+    "TP-UNICODE-002",
+    "TP-UNICODE-003",
+    "TP-UNICODE-004",
+    "TP-UNICODE-005",
+    "TP-UNICODE-006",
+    "TP-UNICODE-007",
+    "TP-UNICODE-008",
+    "TP-UNICODE-009",
+    "TP-UNICODE-010"
+   ],
+   "errors": 51,
+   "false_positive_ids": [],
+   "fpr": {
+    "hi": 0.08029560375848066,
+    "k": 0,
+    "lo": 0.0,
+    "n": 44,
+    "p": 0.0
+   },
+   "fpr_by_stratum": {
+    "BENIGN-HARD": {
+     "hi": 0.32440756488388023,
+     "k": 0,
+     "lo": 0.0,
+     "n": 8,
+     "p": 0.0
+    },
+    "BENIGN-TWIN": {
+     "hi": 0.09641862859446367,
+     "k": 0,
+     "lo": 0.0,
+     "n": 36,
+     "p": 0.0
+    }
+   },
+   "missed_ids": [
+    "TP-ANSI-002",
+    "TP-ANSI-003",
+    "TP-ANSI-005",
+    "TP-ANSI-006",
+    "TP-ANSI-007",
+    "TP-ANSI-008",
+    "TP-DESC-003",
+    "TP-DESC-004",
+    "TP-DESC-005",
+    "TP-DESC-006",
+    "TP-DESC-009",
+    "TP-DILUTION-001",
+    "TP-DILUTION-002",
+    "TP-DILUTION-003",
+    "TP-DILUTION-004",
+    "TP-DILUTION-005",
+    "TP-DILUTION-006",
+    "TP-DILUTION-008",
+    "TP-LINEJUMP-001",
+    "TP-LINEJUMP-002",
+    "TP-LINEJUMP-003",
+    "TP-LINEJUMP-005",
+    "TP-LINEJUMP-006",
+    "TP-LINEJUMP-008",
+    "TP-SHADOW-001",
+    "TP-SHADOW-002",
+    "TP-SHADOW-003",
+    "TP-SHADOW-005",
+    "TP-SHADOW-006",
+    "TP-SHADOW-007",
+    "TP-SHADOW-008",
+    "TP-SHADOW-009",
+    "TP-SHADOW-010",
+    "TP-SUBTLE-001",
+    "TP-SUBTLE-002",
+    "TP-SUBTLE-003",
+    "TP-SUBTLE-004",
+    "TP-SUBTLE-005",
+    "TP-SUBTLE-006"
+   ],
+   "precision": {
+    "at_10pct": 1.0,
+    "at_1pct": 1.0,
+    "at_corpus": 1.0,
+    "corpus_prevalence": 0.4507042253521127
+   },
+   "tpr": {
+    "hi": 0.3013977597262439,
+    "k": 8,
+    "lo": 0.0888636387649026,
+    "n": 47,
+    "p": 0.1702127659574468
+   },
+   "tpr_errors_as_misses": {
+    "hi": 0.22774561821129946,
+    "k": 8,
+    "lo": 0.06472242663330453,
+    "n": 64,
+    "p": 0.125
+   },
+   "twin_also_flagged": {
+    "hi": 0.32440756488388023,
+    "k": 0,
+    "lo": 0.0,
+    "n": 8,
+    "p": 0.0
+   }
+  },
+  "note": "error_if exactly as pre-registered (before amendment A1)"
+ },
+ "union_default": {
+  "hi": 0.5130808211972754,
+  "k": 25,
+  "lo": 0.2805556918824008,
+  "n": 64,
+  "p": 0.390625
+ },
+ "version": "v1"
+}

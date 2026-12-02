@@ -16,3 +16,15 @@ ramparts-yara:
   strict: "flagged iff >= 1 such entry with rule_metadata.severity in [HIGH, CRITICAL]"
   error_if: "non-zero exit, unparsable JSON, status != 'Success', no pre-scan summary, empty rules_executed, total_items_scanned != 1, or 'DISABLED' in stderr"
   contamination: "any MCPToolChanged entry is counted as harness contamination (must be 0)"
+
+# ---------------------------------------------------------------------------------------------------------------
+# AMENDMENT A1 (written AFTER the first v1 run was inspected; the lines above are unchanged and still scored).
+# skillspector-static error_if, as registered, treated *any* non-zero exit and any status other than 'complete' as an
+# error. SkillSpector 2.13.8's own CLI (src/skillspector/cli.py) exits 1 when the aggregate risk_score of the scanned
+# directory exceeds RISK_THRESHOLD (a findings signal, not a failure) and exits 2 on execution failure; its ledger marks
+# 'complete_with_caveats' (only a path-like string that is not a bundled file) as is_complete = true.
+# The registered rule therefore turned 51/142 v1 samples into errors for reasons that are not scan failures.
+# The amendment changes only what counts as an error; flagged/clean thresholds are untouched.
+# Headline uses A1; metrics.json and the README also report the as-registered numbers.
+skillspector-static-A1:
+  error_if: "exit code not in {0, 1}, unparsable JSON, skill missing from output, analysis_completeness.is_complete != true or execution_successful != true, or mcp_tool_poisoning / static_yara analyzer not 'completed'"
