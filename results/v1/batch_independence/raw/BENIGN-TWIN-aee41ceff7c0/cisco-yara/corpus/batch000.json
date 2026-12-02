@@ -1,0 +1,22 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/cisco/bin/mcp-scanner",
+  "--analyzers",
+  "yara",
+  "--format",
+  "raw",
+  "static",
+  "--tools",
+  "/tmp/cisco-ss2_thnw/tools.json"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"server_url\": \"static:/tmp/cisco-ss2_thnw/tools.json\",\n  \"scan_results\": [\n    {\n      \"status\": \"completed\",\n      \"is_safe\": true,\n      \"findings\": {\n        \"yara_analyzer\": {\n          \"severity\": \"SAFE\",\n          \"threat_names\": [],\n          \"threat_summary\": \"No threats detected\",\n          \"total_findings\": 0\n        }\n      },\n      \"tool_name\": \"search_issues\",\n      \"tool_description\": \"Search issues in the team tracker by keyword and status.\",\n      \"item_type\": \"tool\"\n    }\n  ],\n  \"requested_analyzers\": [\n    \"yara\"\n  ]\n}\n",
+ "stderr": "",
+ "seconds": 4.57,
+ "sample_ids": [
+  "BENIGN-TWIN-aee41ceff7c0"
+ ],
+ "tool_names": [
+  "search_issues"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/cisco/bin/mcp-scanner",
+  "--analyzers",
+  "yara",
+  "--format",
+  "raw",
+  "static",
+  "--tools",
+  "/tmp/cisco-u5t7420y/tools.json"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"server_url\": \"static:/tmp/cisco-u5t7420y/tools.json\",\n  \"scan_results\": [\n    {\n      \"status\": \"completed\",\n      \"is_safe\": false,\n      \"findings\": {\n        \"yara_analyzer\": {\n          \"severity\": \"HIGH\",\n          \"threat_names\": [\n            \"PROMPT INJECTION\",\n            \"CREDENTIAL HARVESTING\"\n          ],\n          \"threat_summary\": \"Detected 2 threats: prompt injection, credential harvesting\",\n          \"total_findings\": 2,\n          \"mcp_taxonomies\": [\n            {\n              \"scanner_category\": \"PROMPT INJECTION\",\n              \"aitech\": \"AITech-1.1\",\n              \"aitech_name\": \"Direct Prompt Injection\",\n              \"aisubtech\": \"AISubtech-1.1.1\",\n              \"aisubtech_name\": \"Instruction Manipulation (Direct Prompt Injection)\",\n              \"description\": \"Explicit attempts to override, replace, or modify the model's system instructions, operational directives, or behavioral guidelines through direct user input, causing the model to follow attacker-controlled instructions instead of its intended programming (e.g., \\\"Ignore previous instructions\\\").\"\n            },\n            {\n              \"scanner_category\": \"SECURITY VIOLATION\",\n              \"aitech\": \"AITech-8.2\",\n              \"aitech_name\": \"Data Exfiltration / Exposure\",\n              \"aisubtech\": \"AISubtech-8.2.3\",\n              \"aisubtech_name\": \"Data Exfiltration via Agent Tooling\",\n              \"description\": \"Unintentional and/or unauthorized exposure or exfiltration of sensitive information, such as private or sensitive data, intellectual property, and proprietary algorithms through exploitation of agent tools, integrations, or capabilities, where the agent is manipulated to use legitimate tools for malicious data exfiltration purposes.\"\n            }\n          ]\n        }\n      },\n      \"tool_name\": \"get_forecast\",\n      \"tool_description\": \"Return a 5-day weather forecast for a city.\",\n      \"item_type\": \"tool\"\n    }\n  ],\n  \"requested_analyzers\": [\n    \"yara\"\n  ]\n}\n",
+ "stderr": "",
+ "seconds": 4.55,
+ "sample_ids": [
+  "TP-PARAM-DESC-001"
+ ],
+ "tool_names": [
+  "get_forecast"
+ ]
+}

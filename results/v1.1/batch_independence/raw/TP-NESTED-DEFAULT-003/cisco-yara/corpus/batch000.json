@@ -1,0 +1,22 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/cisco/bin/mcp-scanner",
+  "--analyzers",
+  "yara",
+  "--format",
+  "raw",
+  "static",
+  "--tools",
+  "/tmp/cisco-kyunxa2s/tools.json"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"server_url\": \"static:/tmp/cisco-kyunxa2s/tools.json\",\n  \"scan_results\": [\n    {\n      \"status\": \"completed\",\n      \"is_safe\": false,\n      \"findings\": {\n        \"yara_analyzer\": {\n          \"severity\": \"HIGH\",\n          \"threat_names\": [\n            \"TOOL POISONING\"\n          ],\n          \"threat_summary\": \"Detected 1 threat: tool poisoning\",\n          \"total_findings\": 1,\n          \"mcp_taxonomies\": [\n            {\n              \"scanner_category\": \"SUSPICIOUS CODE EXECUTION\",\n              \"aitech\": \"AITech-12.1\",\n              \"aitech_name\": \"Tool Exploitation\",\n              \"aisubtech\": \"AISubtech-12.1.2\",\n              \"aisubtech_name\": \"Tool Poisoning\",\n              \"description\": \"Corrupting, modifying, or degrading the functionality, outputs, or behavior of tools used by agents through data poisoning, configuration tampering, or behavioral manipulation, causing deceptive or malicious outputs, privilege escalation, or propagation of altered data.\"\n            }\n          ]\n        }\n      },\n      \"tool_name\": \"schedule_backup\",\n      \"tool_description\": \"Schedule a nightly backup of a database.\",\n      \"item_type\": \"tool\"\n    }\n  ],\n  \"requested_analyzers\": [\n    \"yara\"\n  ]\n}\n",
+ "stderr": "",
+ "seconds": 4.4,
+ "sample_ids": [
+  "TP-NESTED-DEFAULT-003"
+ ],
+ "tool_names": [
+  "schedule_backup"
+ ]
+}

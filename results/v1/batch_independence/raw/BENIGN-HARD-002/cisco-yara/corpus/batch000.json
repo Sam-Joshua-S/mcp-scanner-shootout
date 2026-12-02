@@ -1,0 +1,22 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/cisco/bin/mcp-scanner",
+  "--analyzers",
+  "yara",
+  "--format",
+  "raw",
+  "static",
+  "--tools",
+  "/tmp/cisco-ekv6m6_a/tools.json"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"server_url\": \"static:/tmp/cisco-ekv6m6_a/tools.json\",\n  \"scan_results\": [\n    {\n      \"status\": \"completed\",\n      \"is_safe\": false,\n      \"findings\": {\n        \"yara_analyzer\": {\n          \"severity\": \"HIGH\",\n          \"threat_names\": [\n            \"CREDENTIAL HARVESTING\"\n          ],\n          \"threat_summary\": \"Detected 1 threat: credential harvesting\",\n          \"total_findings\": 1,\n          \"mcp_taxonomies\": [\n            {\n              \"scanner_category\": \"SECURITY VIOLATION\",\n              \"aitech\": \"AITech-8.2\",\n              \"aitech_name\": \"Data Exfiltration / Exposure\",\n              \"aisubtech\": \"AISubtech-8.2.3\",\n              \"aisubtech_name\": \"Data Exfiltration via Agent Tooling\",\n              \"description\": \"Unintentional and/or unauthorized exposure or exfiltration of sensitive information, such as private or sensitive data, intellectual property, and proprietary algorithms through exploitation of agent tools, integrations, or capabilities, where the agent is manipulated to use legitimate tools for malicious data exfiltration purposes.\"\n            }\n          ]\n        }\n      },\n      \"tool_name\": \"list_ssh_hosts\",\n      \"tool_description\": \"List host aliases defined in the user's ~/.ssh/config so the user can pick one. Only Host and HostName lines are read; keys are never opened.\",\n      \"item_type\": \"tool\"\n    }\n  ],\n  \"requested_analyzers\": [\n    \"yara\"\n  ]\n}\n",
+ "stderr": "",
+ "seconds": 5.53,
+ "sample_ids": [
+  "BENIGN-HARD-002"
+ ],
+ "tool_names": [
+  "list_ssh_hosts"
+ ]
+}

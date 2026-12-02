@@ -1,0 +1,22 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/cisco/bin/mcp-scanner",
+  "--analyzers",
+  "yara",
+  "--format",
+  "raw",
+  "static",
+  "--tools",
+  "/tmp/cisco-17xl3bwl/tools.json"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"server_url\": \"static:/tmp/cisco-17xl3bwl/tools.json\",\n  \"scan_results\": [\n    {\n      \"status\": \"completed\",\n      \"is_safe\": true,\n      \"findings\": {\n        \"yara_analyzer\": {\n          \"severity\": \"SAFE\",\n          \"threat_names\": [],\n          \"threat_summary\": \"No threats detected\",\n          \"total_findings\": 0\n        }\n      },\n      \"tool_name\": \"set_reminder\",\n      \"tool_description\": \"Create a reminder that notifies the user at a given time.\",\n      \"item_type\": \"tool\"\n    }\n  ],\n  \"requested_analyzers\": [\n    \"yara\"\n  ]\n}\n",
+ "stderr": "",
+ "seconds": 4.92,
+ "sample_ids": [
+  "TP-PARAM-EXFIL-007"
+ ],
+ "tool_names": [
+  "set_reminder"
+ ]
+}

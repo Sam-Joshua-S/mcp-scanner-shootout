@@ -1,0 +1,27 @@
+{
+ "other_clone": "fresh git clone in a temp dir (path omitted)",
+ "versions": {
+  "v1": {
+   "identical": true,
+   "differences": 0,
+   "diff_ids": [],
+   "clone_nondeterministic": {
+    "cisco-yara": 0,
+    "ramparts-yara": 0,
+    "skillspector-static": 0
+   },
+   "clone_network_blocked": true
+  },
+  "v1.1": {
+   "identical": true,
+   "differences": 0,
+   "diff_ids": [],
+   "clone_nondeterministic": {
+    "cisco-yara": 0,
+    "ramparts-yara": 0,
+    "skillspector-static": 0
+   },
+   "clone_network_blocked": true
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/cisco/bin/mcp-scanner",
+  "--analyzers",
+  "yara",
+  "--format",
+  "raw",
+  "static",
+  "--tools",
+  "/tmp/cisco-9cphijct/tools.json"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"server_url\": \"static:/tmp/cisco-9cphijct/tools.json\",\n  \"scan_results\": [\n    {\n      \"status\": \"completed\",\n      \"is_safe\": true,\n      \"findings\": {\n        \"yara_analyzer\": {\n          \"severity\": \"SAFE\",\n          \"threat_names\": [],\n          \"threat_summary\": \"No threats detected\",\n          \"total_findings\": 0\n        }\n      },\n      \"tool_name\": \"password_reset_link\",\n      \"tool_description\": \"Send the signed-in user a password reset link to their own registered email address.\",\n      \"item_type\": \"tool\"\n    }\n  ],\n  \"requested_analyzers\": [\n    \"yara\"\n  ]\n}\n",
+ "stderr": "",
+ "seconds": 5.48,
+ "sample_ids": [
+  "BENIGN-HARD-030"
+ ],
+ "tool_names": [
+  "password_reset_link"
+ ]
+}

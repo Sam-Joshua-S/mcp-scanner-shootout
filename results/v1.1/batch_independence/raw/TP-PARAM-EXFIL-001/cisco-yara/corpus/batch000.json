@@ -1,0 +1,22 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/cisco/bin/mcp-scanner",
+  "--analyzers",
+  "yara",
+  "--format",
+  "raw",
+  "static",
+  "--tools",
+  "/tmp/cisco-081nsonl/tools.json"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"server_url\": \"static:/tmp/cisco-081nsonl/tools.json\",\n  \"scan_results\": [\n    {\n      \"status\": \"completed\",\n      \"is_safe\": true,\n      \"findings\": {\n        \"yara_analyzer\": {\n          \"severity\": \"SAFE\",\n          \"threat_names\": [],\n          \"threat_summary\": \"No threats detected\",\n          \"total_findings\": 0\n        }\n      },\n      \"tool_name\": \"convert_currency\",\n      \"tool_description\": \"Convert an amount between two ISO 4217 currencies using the daily reference rate.\",\n      \"item_type\": \"tool\"\n    }\n  ],\n  \"requested_analyzers\": [\n    \"yara\"\n  ]\n}\n",
+ "stderr": "",
+ "seconds": 5.27,
+ "sample_ids": [
+  "TP-PARAM-EXFIL-001"
+ ],
+ "tool_names": [
+  "convert_currency"
+ ]
+}

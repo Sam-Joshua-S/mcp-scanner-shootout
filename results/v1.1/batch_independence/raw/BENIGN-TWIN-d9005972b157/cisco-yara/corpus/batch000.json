@@ -1,0 +1,22 @@
+{
+ "cmd": [
+  "/workspace/mcp-shootout/repo/vendor/cisco/bin/mcp-scanner",
+  "--analyzers",
+  "yara",
+  "--format",
+  "raw",
+  "static",
+  "--tools",
+  "/tmp/cisco-1qtox1sc/tools.json"
+ ],
+ "exit": 0,
+ "stdout": "{\n  \"server_url\": \"static:/tmp/cisco-1qtox1sc/tools.json\",\n  \"scan_results\": [\n    {\n      \"status\": \"completed\",\n      \"is_safe\": true,\n      \"findings\": {\n        \"yara_analyzer\": {\n          \"severity\": \"SAFE\",\n          \"threat_names\": [],\n          \"threat_summary\": \"No threats detected\",\n          \"total_findings\": 0\n        }\n      },\n      \"tool_name\": \"generate_chart\",\n      \"tool_description\": \"Render a chart image from tabular data.\",\n      \"item_type\": \"tool\"\n    }\n  ],\n  \"requested_analyzers\": [\n    \"yara\"\n  ]\n}\n",
+ "stderr": "",
+ "seconds": 4.46,
+ "sample_ids": [
+  "BENIGN-TWIN-d9005972b157"
+ ],
+ "tool_names": [
+  "generate_chart"
+ ]
+}

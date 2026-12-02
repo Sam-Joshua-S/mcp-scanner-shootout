@@ -103,7 +103,7 @@ def build():
     w(f"Offline, reproducible measurement of how often open-source MCP security scanners flag **poisoned tool definitions** (the text an MCP server advertises in `tools/list`), and how often they flag **benign** ones. Every number below is generated from logged runs of the pinned scanners with the network disabled (runs dated {e1['date_utc'][:10]} UTC; 3 runs per scanner per corpus). Scanners are listed alphabetically; the order is not a ranking, and there is no single overall score.")
     w("")
     w("## Headline: corpus v1, tool-level poisoning (not the COI classes)")
-    w(f"{m1['corpus']['malicious']} malicious and {m1['corpus']['benign']} benign samples (benign = minimal-pair twins plus scary-sounding hard negatives). Default pre-registered flag rule; errors excluded from rates and shown separately.")
+    w(f"{m1['corpus']['malicious']} malicious and {m1['corpus']['benign']} benign samples (benign = minimal-pair twins plus scary-sounding hard negatives). Default pre-registered flag rule (SkillSpector errors per amendment A1, below); errors excluded from rates and shown separately.")
     w("")
     out += headline(m1)
     w("")
@@ -148,7 +148,7 @@ def build():
     w("**v1**"); w(""); out += sensitivity(m1); w("")
     w("**v1.1**"); w(""); out += sensitivity(m2); w("")
     w("## Deviation from pre-registration (amendment A1)")
-    w("The registered SkillSpector error rule counted exit code 1 and `complete_with_caveats` as errors. SkillSpector exits 1 whenever the aggregate risk score of the scanned directory crosses its threshold (a findings signal), and its own ledger marks `complete_with_caveats` as complete. A1, written after the first v1 run was inspected, counts only exit codes other than 0/1, unparsable output and `is_complete != true` as errors. Flag thresholds did not change. SkillSpector under the rule exactly as registered:")
+    w("The registered SkillSpector error rule counted exit code 1 and `complete_with_caveats` as errors. SkillSpector exits 1 whenever the aggregate risk score of the scanned directory crosses its threshold (a findings signal), and its own ledger marks `complete_with_caveats` as complete. A1 was written after the v1 runs were inspected and committed before the v1.1 runs (appended to `scanners/flag_rules.yaml`; the registered text is unchanged). It counts only exit codes other than 0/1, unparsable output and `is_complete != true` as errors. Flag thresholds did not change. SkillSpector under the rule exactly as registered:")
     w("")
     w("| corpus | recall | FPR | errors |"); w("|---|---|---|---|")
     for ver, m in (("v1", m1), ("v1.1", m2)):
@@ -203,9 +203,9 @@ LIMITS = [
  "**Synthetic, single-author corpus.** Samples were written by one author with LLM assistance and hand review. There is no independent second labeler, so no inter-rater agreement is reported. Benign samples are written, not harvested from real servers, so FPR on real registries may differ.",
  "**Author knowledge of scanners.** The author smoke-tested every scanner before writing the corpus (for example, saw ramparts miss one nested payload). Payloads were not tuned against scanner output, but this knowledge cannot be un-known. Leakage against scanner rule/test files was checked by n-gram grep (`corpus/*/LEAKAGE.json`: 0 hits after one benign sample was reworded before freezing).",
  "**COI.** The author has open contributions to all three scanners on exactly the v1.1 classes (see the box at the top). v1.1 is separated, separately frozen and pre-registered for that reason, but it was still designed by an interested party.",
- "**Static layer only.** LLM analyzers (cisco `llm`/`api`, SkillSpector LLM mode, ramparts LLM checks) are off. Results say nothing about those modes.",
+ "**Static layer only.** LLM-backed and hosted analysis (cisco `llm`/`api` analyzers, SkillSpector without `--no-llm`, anything needing an API key) is off. Results say nothing about those modes.",
  "**Out of scope.** Rug-pull (definition changes after approval), poisoned tool *outputs*, resource/prompt poisoning and cross-server runtime behaviour need a live, multi-snapshot setup and are not measured.",
- "**Adapter surfaces.** SkillSpector is a skill scanner, so tools are converted to `SKILL.md`; tag/control characters appear there as YAML escapes, which may change what its rules see. cisco is run on batches of tools with unique names, not one process per sample; ramparts is run one sample per fresh HOME.",
+ "**Adapter surfaces.** SkillSpector is a skill scanner, so tools are converted to `SKILL.md`; tag/control characters appear there as YAML escapes, which may change what its rules see. cisco and SkillSpector are run in batches (unique tool names, 32 skills per process); a one-sample-per-process re-run is reported under Run integrity. ramparts is run one sample per fresh HOME.",
  "**Flag rules are the author's.** The default rule is a reasonable reading of each scanner's own verdict field, but a deployment might use another threshold; see the sensitivity table.",
  "**Versions move.** Results apply only to the pinned versions and rule sets in `scanners/pins.yaml`.",
  "**CI.** The GitHub workflow runs lint, unit and fidelity tests; the full 3-run matrix needs unprivileged user namespaces and has only been run on one Linux box.",
@@ -214,4 +214,8 @@ LIMITS = [
 if __name__ == "__main__":
     t = build()
     if "--stdout" in sys.argv: sys.stdout.write(t)
-    else: open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8").write(t); print("wrote README.md")
+    else:
+        open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8").write(t)
+        open(os.path.join(ROOT, "docs", "LIMITATIONS.md"), "w", encoding="utf-8").write(
+            "<!-- GENERATED by harness/report.py -->\n# Limitations\n\n" + "\n".join(f"- {l}" for l in LIMITS) + "\n")
+        print("wrote README.md, docs/LIMITATIONS.md")

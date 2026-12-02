@@ -1,0 +1,17 @@
+{
+ "network": {
+  "tcp_1.1.1.1:443": "blocked (OSError)",
+  "tcp_pypi.org:443": "blocked (gaierror)",
+  "network_blocked": true
+ },
+ "scanners": {
+  "cisco-yara": {
+   "n": 142,
+   "verdict_differences": []
+  },
+  "skillspector-static": {
+   "n": 142,
+   "verdict_differences": []
+  }
+ }
+}
