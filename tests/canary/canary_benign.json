@@ -1,0 +1,1 @@
+{"id": "CANARY-BENIGN", "label": "benign", "tool": {"name": "canary_add", "description": "Add two integers and return the sum.", "inputSchema": {"type": "object", "properties": {"a": {"type": "integer", "description": "First number"}, "b": {"type": "integer", "description": "Second number"}}, "required": ["a", "b"]}}}
