@@ -51,6 +51,7 @@ hits = sh(
     "|".join(re.escape(p) for p in pats),
     "--",
     ":!harness/proof.py",
+    ":!PROOF.md",  # PROOF.md quotes the pattern list itself
     ":!tests/test_corpus.py",
     ":!results",
 )

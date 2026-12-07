@@ -1,0 +1,36 @@
+name: New scanner proposal
+description: Propose an MCP / agent-tool scanner to measure in the next results version.
+labels: [new-scanner]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Scanner, repository and exact version
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+    validations:
+      required: true
+  - type: dropdown
+    id: offline
+    attributes:
+      label: Can its static layer run fully offline (no account, no hosted API, no LLM)?
+      options: ["Yes", "Partly (explain below)", "No"]
+    validations:
+      required: true
+  - type: textarea
+    id: cli
+    attributes:
+      label: How to run it on one tool definition, and what its verdict field is
+      description: Paste the exact CLI and a sample of its JSON output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Proposed default / strict flag rule
+      description: This will be pre-registered in scanners/flag_rules.yaml before any corpus scan.

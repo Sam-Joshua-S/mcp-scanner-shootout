@@ -1,9 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this corpus or harness, please cite it."
 title: "MCP Tool-Poisoning Scanner Shootout"
+abstract: >-
+  An offline, reproducible measurement of how often open-source MCP security scanners flag poisoned
+  tool definitions, and how often they flag benign ones, on two frozen corpora with pre-registered flag rules.
 authors:
   - family-names: Joshua
     given-names: Sam
+    alias: Sam-Joshua-S
 version: "1.1.0"
+date-released: 2026-12-02
 license: Apache-2.0
+repository-code: "https://github.com/Sam-Joshua-S/mcp-scanner-shootout"
+type: software
 keywords: [MCP, "Model Context Protocol", "tool poisoning", "prompt injection", benchmark, security]
