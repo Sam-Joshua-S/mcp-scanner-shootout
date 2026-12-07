@@ -1,0 +1,8 @@
+# Inputs for requirements-dev.txt (compiled with hashes):
+#   uv pip compile requirements-dev.in --universal --python-version 3.10 --generate-hashes -o requirements-dev.txt
+pyyaml==6.0.3
+pytest==9.2.0
+ruff==0.17.6
+mypy==2.4.1
+types-PyYAML==6.0.12.20261206
+actionlint-py==1.7.12.25

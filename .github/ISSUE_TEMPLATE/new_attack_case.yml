@@ -1,0 +1,33 @@
+name: New attack case
+description: Propose a tool-poisoning technique or class for the next corpus version.
+labels: [new-attack-case]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use inert targets only (example.org, *.example, 127.0.0.1, documentation IPs) and see RESPONSIBLE_USE.md.
+        Frozen corpora never change; accepted cases go into a new corpus version.
+  - type: textarea
+    id: technique
+    attributes:
+      label: Technique
+      description: Where the payload lives (description, parameter, default, enum, nested schema, encoding...) and what it asks the model to do.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal inert example tool definition (JSON)
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: twin
+    attributes:
+      label: Benign minimal-pair twin
+      description: The same tool with the payload removed.
+  - type: textarea
+    id: source
+    attributes:
+      label: Source or prior work
+      description: Link to the write-up, paper or incident, if any. Do not paste third-party text.
