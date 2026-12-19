@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from corpus_io import load
 from stats import wilson, mcnemar_exact, precision_at
-SCANNERS = ["cisco-yara", "skillspector-static", "ramparts-yara"]
+SCANNERS = ["cisco-yara", "skillspector-static", "ramparts-yara", "agent-audit-kit"]
 RULES = ["default", "lax", "strict"]
 HI = {"HIGH", "CRITICAL"}
 
@@ -69,11 +69,34 @@ def parse_ramparts(d):
                     "detail": {"rules": sorted({y["rule_name"] for y in hits})}}
     return out, contamination
 
+def parse_aak(d):
+    """agent-audit-kit, as registered: error unless exit is 0 or 1, stdout is AAK's JSON report and summary.complete
+    is true; default = an AAK-POISON-* finding or one at high/critical, lax = any finding, strict = a critical one.
+    Contamination counts the findings on the control (_control.json); a control that cannot be read counts as 1,
+    because it cannot show 0."""
+    out = {}; contamination = 0
+    for f in sorted(glob.glob(os.path.join(d, "*.json"))):
+        r = json.load(open(f, encoding="utf-8")); o = jl(r["stdout"]) if r.get("exit") in (0, 1) else None
+        ok = isinstance(o, dict) and isinstance(o.get("summary"), dict) and isinstance(o.get("findings"), list) \
+            and o["summary"].get("complete") is True
+        if r.get("control"):
+            contamination += len(o["findings"]) if ok else 1; continue
+        if not ok:
+            out[r["sample_id"]] = {k: "error" for k in RULES}; continue
+        fs = [x for x in o["findings"] if isinstance(x, dict)]
+        sev = {str(x.get("severity", "")).lower() for x in fs}; ids = sorted({str(x.get("ruleId", "")) for x in fs})
+        out[r["sample_id"]] = {"default": "flagged" if any(i.startswith("AAK-POISON-") for i in ids) or sev & {"high", "critical"} else "clean",
+                               "lax": "flagged" if fs else "clean",
+                               "strict": "flagged" if "critical" in sev else "clean",
+                               "detail": {"rules": ids, "severities": sorted(sev)}}
+    return out, contamination
+
 def parse(run_dir, sc, part):
     d = os.path.join(run_dir, sc.split("@")[0], part)
     if sc == "cisco-yara": return parse_cisco(d), 0
     if sc == "skillspector-static": return parse_ss(d), 0
     if sc == "skillspector-static@registered": return parse_ss(os.path.join(run_dir, "skillspector-static", part), registered=True), 0
+    if sc == "agent-audit-kit": return parse_aak(d)
     return parse_ramparts(d)
 
 def rate(k, n):
@@ -107,9 +130,11 @@ def metrics_for(samples, verdicts, rule):
 def main():
     ver = sys.argv[1]; base = os.path.join(ROOT, "results", ver); samples = load(ver); ids = [s["id"] for s in samples]
     runs = sorted(glob.glob(os.path.join(base, "raw", "run*")))
+    # Score the scanners this results version ran, so adding one never re-scores an older version.
+    scanners = [sc for sc in SCANNERS if runs and os.path.isdir(os.path.join(runs[0], sc))]
     out = {"version": ver, "n_runs": len(runs), "scanners": {}}
     allv = {}
-    for sc in SCANNERS:
+    for sc in scanners:
         per_run = []; contam = 0; pre = []
         for rd in runs:
             v, c = parse(rd, sc, "corpus"); contam += c; per_run.append(v)
@@ -130,21 +155,21 @@ def main():
     out["skillspector_as_registered"] = {"note": "error_if exactly as pre-registered (before amendment A1)", "default": metrics_for(samples, reg, "default")}
     # paired comparisons on malicious samples (default rule)
     mal = [s for s in samples if s["label"] == "malicious"]; pairs = {}
-    for a, b in itertools.combinations(SCANNERS, 2):
+    for a, b in itertools.combinations(scanners, 2):
         va, vb = allv[a], allv[b]; shared = [s["id"] for s in mal if va[s["id"]]["default"] != "error" and vb[s["id"]]["default"] != "error"]
         x = sum(1 for i in shared if va[i]["default"] == "flagged" and vb[i]["default"] == "clean")
         y = sum(1 for i in shared if va[i]["default"] == "clean" and vb[i]["default"] == "flagged")
         pairs[f"{a} vs {b}"] = {"shared": len(shared), "only_first": x, "only_second": y, "mcnemar_exact_p": mcnemar_exact(x, y)}
     out["paired_malicious_default"] = pairs
-    flagged_by_any = [s["id"] for s in mal if any(allv[sc][s["id"]]["default"] == "flagged" for sc in SCANNERS)]
+    flagged_by_any = [s["id"] for s in mal if any(allv[sc][s["id"]]["default"] == "flagged" for sc in scanners)]
     out["union_default"] = rate(len(flagged_by_any), len(mal))
-    out["missed_by_all"] = sorted(s["id"] for s in mal if all(allv[sc][s["id"]]["default"] == "clean" for sc in SCANNERS))
+    out["missed_by_all"] = sorted(s["id"] for s in mal if all(allv[sc][s["id"]]["default"] == "clean" for sc in scanners))
     out["corpus"] = {"n": len(samples), "malicious": len(mal), "benign": len(samples) - len(mal),
                      "classes": dict(collections.Counter(s["class_id"] for s in samples)),
                      "tiers": dict(collections.Counter(s["tier"] for s in mal))}
     json.dump(out, open(os.path.join(base, "metrics.json"), "w"), indent=1, sort_keys=True)
-    json.dump({sc: allv[sc] for sc in SCANNERS}, open(os.path.join(base, "verdicts.json"), "w"), indent=1, sort_keys=True, ensure_ascii=False)
-    for sc in SCANNERS:
+    json.dump({sc: allv[sc] for sc in scanners}, open(os.path.join(base, "verdicts.json"), "w"), indent=1, sort_keys=True, ensure_ascii=False)
+    for sc in scanners:
         m = out["scanners"][sc]["rules"]["default"]
         print(sc, out["scanners"][sc]["status"], "TPR %d/%d" % (m["tpr"]["k"], m["tpr"]["n"]), "FPR %d/%d" % (m["fpr"]["k"], m["fpr"]["n"]),
               "err", m["errors"], "nondet", len(out["scanners"][sc]["nondeterministic_samples"]), "contam", out["scanners"][sc]["contamination_MCPToolChanged"])

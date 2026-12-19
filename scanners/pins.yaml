@@ -18,6 +18,12 @@ scanners:
     rules_tag: v0.9.0
     rules_commit: 731352f1ac898062bf35efa471dee5f9b6cf308d
     licence: Apache-2.0
+  agent-audit-kit:
+    package: agent-audit-kit==0.7.0
+    wheel_sha256: 6ef6a06799b82f71979cbde1ad65303f8ff6aec72f741fe88a61d22027339c03
+    source_tag: v0.7.0
+    source_commit: 33b171e9647be63479d084ac8499782302733d87
+    licence: Apache-2.0
 excluded:
   snyk-agent-scan:
     package: snyk-agent-scan==0.7.2
