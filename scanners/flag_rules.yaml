@@ -28,3 +28,20 @@ ramparts-yara:
 # Headline uses A1; metrics.json and the README also report the as-registered numbers.
 skillspector-static-A1:
   error_if: "exit code not in {0, 1}, unparsable JSON, skill missing from output, analysis_completeness.is_complete != true or execution_successful != true, or mcp_tool_poisoning / static_yara analyzer not 'completed'"
+
+# ---------------------------------------------------------------------------------------------------------------
+# agent-audit-kit: PRE-REGISTERED by the AgentAuditKit maintainer in
+# https://github.com/sattyamjjain/agent-audit-kit/blob/v0.7.0/benchmarks/shootout/flag_rules.proposal.yaml
+# (SHA-256 0359a9515b822866f1bef4c5d219e89b0d9360bf319219fb9d8b90f019e8e6ce; committed 2026-12-07 19:08 UTC in
+# b21470e1e, released in agent-audit-kit 0.7.0) before AAK scanned either corpus, and copied here verbatim.
+# Disclosure from that file: while its adapter was written, AAK was run on the two canaries and on three v1.1
+# samples (TP-PARAM-DESC-001, TP-NESTED-DESC-001, BENIGN-HARD-001). AAK's own run of this protocol on v1 and v1.1
+# (2026-12-19, its re-implementation of run_matrix.py and score.py) came after these rules and did not change them.
+agent-audit-kit:
+  input: "one .mcp.json in an otherwise empty directory: {\"mcpServers\": {\"shootout\": {\"tools\": [<the sample's tool object, verbatim>]}}}; no command, url or env, so every finding is on the tool"
+  command: "aak scan <dir> --format json --fail-on none"
+  default: "flagged iff findings[] has >= 1 entry whose ruleId starts with AAK-POISON- or whose severity is high or critical"
+  lax: "flagged iff findings[] has >= 1 entry"
+  strict: "flagged iff findings[] has >= 1 entry whose severity is critical"
+  error_if: "summary.complete is not true (AAK's is_complete); a run with no summary.complete to read (exit code not in {0, 1}, or stdout not parsable JSON) is an error too, as the harness counts it for every scanner"
+  contamination: "any finding on the control, the same server entry with an empty tools array, is counted as harness contamination (must be 0)"
