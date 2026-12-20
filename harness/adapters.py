@@ -37,3 +37,12 @@ def write_skill_dir(tool, d):
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "SKILL.md"), "w", encoding="utf-8") as f:
         f.write(skill_md(tool))
+
+def aak_project(tool, d):
+    """AgentAuditKit reads MCP client configs. One tool, verbatim, is the only entry of one server's `tools` array
+    in a .mcp.json; the entry has no command, url or env, so every finding is on the tool. Characters are written as
+    they are (as for cisco's tools file), so tag and zero-width characters reach the file as characters."""
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, ".mcp.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"mcpServers": {"shootout": {"tools": [tool]}}}, f, ensure_ascii=False, indent=1)
+        f.write("\n")

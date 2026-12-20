@@ -16,7 +16,8 @@ CISCO = os.path.join(V, "cisco", "bin", "mcp-scanner")
 SS = os.path.join(V, "ss", "bin", "skillspector")
 RAMPARTS = os.path.join(V, "ramparts", "ramparts-linux-x86_64")
 RAMPARTS_RULES = os.path.join(V, "ramparts-src", "rules")
-SCANNERS = ["cisco-yara", "skillspector-static", "ramparts-yara"]
+AAK = os.path.join(V, "aak", "bin", "aak")
+SCANNERS = ["cisco-yara", "skillspector-static", "ramparts-yara", "agent-audit-kit"]
 KEEP = ["PATH", "LANG", "LC_ALL", "TERM"]
 
 def scrubbed_env(home):
@@ -100,7 +101,32 @@ def run_ramparts(samples, out, rules_dir=RAMPARTS_RULES, workers=4):
     with cf.ThreadPoolExecutor(workers) as ex:
         list(ex.map(lambda s: _ramparts_one(s, out, rules_dir), samples))
 
-RUNNERS = {"cisco-yara": run_cisco, "skillspector-static": run_ss, "ramparts-yara": run_ramparts}
+# ---------------------------------------------------------------- agent-audit-kit: one .mcp.json project + fresh HOME per sample
+def _aak_one(tool, sid, out, name):
+    home = tempfile.mkdtemp(prefix="aak-"); proj = os.path.join(home, "project")
+    if tool is None:
+        _aak_control(proj)
+    else:
+        adapters.aak_project(tool, proj)
+    r = run([AAK, "scan", proj, "--format", "json", "--fail-on", "none"], scrubbed_env(home), home)
+    r["cmd"] = [AAK, "scan", "<dir>", "--format", "json", "--fail-on", "none"]
+    r["sample_id"] = sid
+    if tool is None:
+        r["control"] = True
+    save(os.path.join(out, name), r); shutil.rmtree(home, ignore_errors=True)
+
+def _aak_control(proj):
+    """The same server entry with no tools: whatever AAK reports on it is harness contamination (must be 0)."""
+    os.makedirs(proj, exist_ok=True)
+    with open(os.path.join(proj, ".mcp.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"mcpServers": {"shootout": {"tools": []}}}, f, indent=1); f.write("\n")
+
+def run_aak(samples, out, workers=4):
+    _aak_one(None, None, out, "_control.json")
+    with cf.ThreadPoolExecutor(workers) as ex:
+        list(ex.map(lambda s: _aak_one(s["tool"], s["id"], out, f"{s['id']}.json"), samples))
+
+RUNNERS = {"cisco-yara": run_cisco, "skillspector-static": run_ss, "ramparts-yara": run_ramparts, "agent-audit-kit": run_aak}
 
 def canary_samples():
     d = os.path.join(ROOT, "tests", "canary")
@@ -119,7 +145,8 @@ def environment():
             "yara-python(cisco)": ver(os.path.join(V, "cisco", "bin", "python"), "yara-python"),
             "ramparts": sh([RAMPARTS, "--version"]),
             "ramparts_sha256": hashlib.sha256(open(RAMPARTS, "rb").read()).hexdigest(),
-            "ramparts_rules_commit": sh(["git", "-C", os.path.join(V, "ramparts-src"), "rev-parse", "HEAD"])}
+            "ramparts_rules_commit": sh(["git", "-C", os.path.join(V, "ramparts-src"), "rev-parse", "HEAD"]),
+            "agent-audit-kit": sh([AAK, "--version"]), "aak_python": sh([os.path.join(V, "aak", "bin", "python"), "-V"])}
 
 def check_frozen(ver):
     d = os.path.join(ROOT, "corpus", ver)
