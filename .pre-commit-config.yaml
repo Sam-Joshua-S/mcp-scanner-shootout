@@ -1,0 +1,33 @@
+# Install once: pip install pre-commit && pre-commit install
+# Frozen corpora, their authoring scripts and raw results are never rewritten by hooks; generated files
+# and verbatim captures (docs/CLI_VERIFIED.md holds exact --help output) are excluded from whitespace fixers.
+exclude: ^(corpus/v1/|corpus/v1\.1/|corpus/authoring/|results/|vendor/)
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        exclude: ^(README\.md|PROOF\.md|docs/LIMITATIONS\.md|docs/CLI_VERIFIED\.md|docs/RESEARCH\.md)$
+      - id: trailing-whitespace
+        exclude: ^(README\.md|PROOF\.md|docs/LIMITATIONS\.md|docs/CLI_VERIFIED\.md|docs/RESEARCH\.md)$
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: ["--fix"]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: readme-generated
+        name: README.md matches harness/report.py
+        entry: python harness/verify_readme.py
+        language: python
+        additional_dependencies: ["pyyaml==6.0.3"]
+        pass_filenames: false
+        files: ^(README\.md|harness/report\.py|results/.*metrics\.json)$

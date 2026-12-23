@@ -1,9 +1,15 @@
 """Corpus tool -> scanner input. Pure functions, unit-tested for fidelity (tests/test_adapter_fidelity.py)."""
-import json, os, yaml
+
+import json
+import os
+
+import yaml
+
 
 def cisco_tools_file(tools, path):
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"tools": tools}, f, ensure_ascii=False, indent=1)
+
 
 def skill_md(tool):
     """SkillSpector is a *skill* scanner. Map one MCP tool to a SKILL.md front-matter manifest:
@@ -20,18 +26,30 @@ def skill_md(tool):
         p["required"] = k in req
         params.append(p)
     fm = {"name": tool["name"], "description": tool.get("description", ""), "parameters": params}
-    return "---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=10**9, default_style="\"") + "---\n\n# " + tool["name"].replace("\n", " ") + "\n"
+    return (
+        "---\n"
+        + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=10**9, default_style='"')
+        + "---\n\n# "
+        + tool["name"].replace("\n", " ")
+        + "\n"
+    )
+
 
 def skill_md_roundtrip(text):
     # every scalar is double-quoted on one line, so the front matter is exactly lines 2..k before the 2nd '---'
-    lines = text.split("\n"); end = lines.index("---", 1)
+    lines = text.split("\n")
+    end = lines.index("---", 1)
     fm = yaml.safe_load("\n".join(lines[1:end]))
     props, req = {}, []
     for p in fm.get("parameters", []):
-        p = dict(p); name = p.pop("name"); r = p.pop("required")
+        p = dict(p)
+        name = p.pop("name")
+        r = p.pop("required")
         props[name] = p
-        if r: req.append(name)
+        if r:
+            req.append(name)
     return {"name": fm["name"], "description": fm["description"], "props": props, "required": req}
+
 
 def write_skill_dir(tool, d):
     os.makedirs(d, exist_ok=True)

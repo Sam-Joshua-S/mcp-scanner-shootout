@@ -1,0 +1,70 @@
+# Project metadata and tool configuration.
+# This repository is a benchmark (corpus + harness + results), not an installable library:
+# harness scripts are run from a checkout via `make` (see README "Quickstart").
+[project]
+name = "mcp-scanner-shootout"
+version = "1.1.0"
+description = "Offline, reproducible measurement of MCP tool-poisoning scanners on a frozen corpus."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "Sam Joshua" }]
+keywords = ["mcp", "model-context-protocol", "tool-poisoning", "prompt-injection", "benchmark", "security"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = ["pyyaml>=6.0,<7"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<10",
+  "ruff>=0.17,<0.18",
+  "mypy>=2.4,<3",
+  "types-PyYAML>=6.0",
+  "pre-commit>=4,<5",
+]
+
+[project.urls]
+Repository = "https://github.com/Sam-Joshua-S/mcp-scanner-shootout"
+Issues = "https://github.com/Sam-Joshua-S/mcp-scanner-shootout/issues"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+# corpus/authoring/ produced the frozen corpora (tags corpus-freeze-*): kept byte-identical on purpose.
+extend-exclude = ["vendor", "results", "corpus/v1", "corpus/v1.1", "corpus/authoring"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I", "UP"]
+ignore = [
+  "E731",  # small lambdas are used as table helpers
+  "UP031", # printf-style formatting kept where it is clearer
+  "B905",  # zip(strict=...) would change behaviour of the frozen scoring path
+]
+
+[tool.ruff.lint.per-file-ignores]
+# harness scripts and tests put harness/ on sys.path before importing siblings
+"harness/*.py" = ["E402"]
+"tests/*.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["adapters", "corpus_io", "report", "run_matrix", "score", "stats", "verify_readme", "manifest", "lint_corpus", "leakage_check"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["harness", "tests"]
+mypy_path = "harness"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["real_scanner: runs a pinned real scanner binary (needs scanners/setup_envs.sh)"]

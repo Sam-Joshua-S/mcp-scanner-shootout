@@ -1,0 +1,30 @@
+name: Result correction (scanner maintainers welcome)
+description: A published verdict, parser rule or adapter looks wrong for a scanner.
+labels: [result-correction]
+body:
+  - type: input
+    id: scanner
+    attributes:
+      label: Scanner and version
+      placeholder: "e.g. ramparts 0.9.0"
+    validations:
+      required: true
+  - type: input
+    id: sample
+    attributes:
+      label: Sample id(s)
+      placeholder: "e.g. TP-PARAM-DESC-003"
+    validations:
+      required: true
+  - type: input
+    id: raw
+    attributes:
+      label: Raw log path
+      placeholder: "results/v1.1/raw/run1/<scanner>/corpus/<file>.json"
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the verdict is wrong
+      description: Quote the scanner output and the flag rule in scanners/flag_rules.yaml it should map to.
+    validations:
+      required: true
